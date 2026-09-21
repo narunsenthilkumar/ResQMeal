@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Secure Enterprise Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline": "#869585",
+                      "on-primary-fixed-variant": "#005321",
+                      "on-tertiary-fixed": "#07006c",
+                      "primary": "#4be277",
+                      "secondary-fixed": "#ffdbca",
+                      "inverse-primary": "#006e2f",
+                      "surface": "#0b1326",
+                      "outline-variant": "#3d4a3d",
+                      "secondary": "#ffb690",
+                      "on-tertiary-container": "#2623b8",
+                      "background": "#0b1326",
+                      "surface-bright": "#31394d",
+                      "surface-container-highest": "#2d3449",
+                      "surface-variant": "#2d3449",
+                      "on-secondary-fixed-variant": "#783200",
+                      "tertiary": "#c1c2ff",
+                      "on-error": "#690005",
+                      "surface-dim": "#0b1326",
+                      "tertiary-container": "#a1a3ff",
+                      "on-secondary-fixed": "#341100",
+                      "surface-tint": "#4ae176",
+                      "on-background": "#dae2fd",
+                      "primary-fixed": "#6bff8f",
+                      "surface-container-lowest": "#060e20",
+                      "surface-container-low": "#131b2e",
+                      "primary-container": "#22c55e",
+                      "error": "#ffb4ab",
+                      "inverse-surface": "#dae2fd",
+                      "primary-fixed-dim": "#4ae176",
+                      "on-secondary-container": "#4a1c00",
+                      "secondary-fixed-dim": "#ffb690",
+                      "tertiary-fixed": "#e1e0ff",
+                      "on-tertiary-fixed-variant": "#2f2ebe",
+                      "on-surface-variant": "#bccbb9",
+                      "on-primary": "#003915",
+                      "secondary-container": "#ec6a06",
+                      "on-primary-fixed": "#002109",
+                      "on-primary-container": "#004b1e",
+                      "surface-container-high": "#222a3d",
+                      "on-surface": "#dae2fd",
+                      "inverse-on-surface": "#283044",
+                      "on-secondary": "#552100",
+                      "surface-container": "#171f33",
+                      "tertiary-fixed-dim": "#c0c1ff",
+                      "on-tertiary": "#1000a9",
+                      "on-error-container": "#ffdad6",
+                      "error-container": "#93000a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-padding-mobile": "16px",
+                      "container-padding-desktop": "32px",
+                      "stack-sm": "8px",
+                      "stack-lg": "32px",
+                      "stack-md": "16px",
+                      "unit": "8px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "title-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "57px",
+                              {
+                                      "lineHeight": "64px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "title-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .ai-gradient-border {
+            position: relative;
+        }
+        .ai-gradient-border::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: inherit;
+            background: linear-gradient(45deg, theme('colors.primary'), theme('colors.tertiary'));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .ai-gradient-border:focus-within::before {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 md:p-8 bg-background relative overflow-hidden">
+<!-- Background atmospheric glow -->
+<div class="absolute inset-0 z-0 pointer-events-none">
+<div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-tertiary/10 rounded-full blur-[120px]"></div>
+</div>
+<!-- Main Container -->
+<div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-8 z-10">
+<!-- Illustration Side (Hidden on Mobile) -->
+<div class="hidden lg:flex flex-col justify-center relative">
+<div class="relative w-full aspect-square max-w-md mx-auto rounded-xl overflow-hidden glass-panel shadow-2xl">
+<img alt="Modern Analytics Illustration" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfKPXOV7SfZJhOkecvreceDZGIwnEcXG0d1KjfRPnfoHUaxCXmlDNGSVEwpiP3HVigCHnds6WrdxIKBe42UMymzYmMMM_cMlwDEdA7cxat0rU75gR-By6UDHB-VsL3Qo9GCXCcj0L8S4zP3793F0UBZh7fgZfkyqzKxTM8EBB0yVmQlXB1YucuCo1zSqeA0U43b1phf5Nssu3yWoAh-UIKeGWG5Q68EtprwRExzBZDJEMe4Fbf4J4O"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-8 left-8 right-8">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2 tracking-tight">Enterprise Analytics Shield</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Secure, real-time data insights powered by advanced AI modeling and end-to-end encryption.</p>
+</div>
+</div>
+</div>
+<!-- Login Form Side -->
+<div class="flex flex-col justify-center items-center lg:items-start w-full max-w-md mx-auto lg:mx-0">
+<div class="w-full glass-panel rounded-xl p-8 shadow-xl border border-outline-variant/50 relative overflow-hidden">
+<!-- Decorative top edge glow -->
+<div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
+<div class="mb-8 text-center lg:text-left">
+<div class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-surface-container-high text-primary mb-4 border border-outline-variant/50 shadow-sm">
+<span class="material-symbols-outlined text-2xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mb-2">Admin Portal</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Authenticate to access secure enterprise environments.</p>
+</div>
+<!-- Form Section (Step 1: Credentials) -->
+<form class="flex flex-col gap-stack-md transition-all duration-300" id="loginForm">
+<div class="flex flex-col gap-2 group ai-gradient-border rounded-lg bg-surface-container-highest p-[1px]">
+<div class="bg-surface-container rounded-lg px-4 py-3 h-full w-full relative">
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-1" for="email">Administrator Email</label>
+<input class="w-full bg-transparent border-none text-on-surface font-body-md focus:ring-0 p-0 placeholder-on-surface-variant/50" id="email" placeholder="admin@enterprise.ai" required="" type="email"/>
+<div class="absolute bottom-0 left-4 right-4 h-[2px] bg-primary scale-x-0 group-focus-within:scale-x-100 transition-transform origin-left duration-300"></div>
+</div>
+</div>
+<div class="flex flex-col gap-2 group ai-gradient-border rounded-lg bg-surface-container-highest p-[1px]">
+<div class="bg-surface-container rounded-lg px-4 py-3 h-full w-full relative">
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-1" for="password">Secure Password</label>
+<input class="w-full bg-transparent border-none text-on-surface font-body-md focus:ring-0 p-0 placeholder-on-surface-variant/50" id="password" placeholder="••••••••" required="" type="password"/>
+<div class="absolute bottom-0 left-4 right-4 h-[2px] bg-primary scale-x-0 group-focus-within:scale-x-100 transition-transform origin-left duration-300"></div>
+</div>
+</div>
+<div class="flex items-center justify-between mt-2">
+<label class="flex items-center gap-2 cursor-pointer group">
+<div class="relative flex items-center justify-center">
+<input class="peer appearance-none w-5 h-5 border-2 border-outline-variant rounded-DEFAULT bg-surface-container checked:bg-primary checked:border-primary transition-colors focus:ring-2 focus:ring-primary/20 focus:ring-offset-0 focus:ring-offset-transparent outline-none" type="checkbox"/>
+<span class="material-symbols-outlined absolute text-on-primary text-[16px] opacity-0 peer-checked:opacity-100 pointer-events-none transition-opacity" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-surface transition-colors">Remember device</span>
+</label>
+<a class="font-body-md text-body-md text-primary hover:text-primary-fixed transition-colors font-medium" href="#">Recover Access</a>
+</div>
+<button class="mt-6 w-full py-3 px-6 bg-primary text-on-primary font-title-md text-title-md rounded-lg hover:bg-primary-fixed-dim transition-all shadow-[0_0_15px_rgba(75,226,119,0.2)] hover:shadow-[0_0_25px_rgba(75,226,119,0.4)] flex justify-center items-center gap-2 active:scale-[0.98]" onclick="showMFA()" type="button">
+<span>Initiate Secure Login</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</form>
+<!-- MFA Section (Step 2: Hidden initially) -->
+<div class="hidden flex-col gap-stack-md transition-all duration-300 opacity-0 transform translate-x-8" id="mfaSection">
+<div class="mb-4">
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Enter the 6-digit code sent to your registered authenticator device.</p>
+<div class="flex justify-between gap-2 mb-6">
+<!-- Verification Code Inputs -->
+<input autofocus="" class="w-12 h-14 text-center font-headline-lg text-headline-lg bg-surface-container border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary text-on-surface transition-all outline-none" maxlength="1" type="text"/>
+<input class="w-12 h-14 text-center font-headline-lg text-headline-lg bg-surface-container border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary text-on-surface transition-all outline-none" maxlength="1" type="text"/>
+<input class="w-12 h-14 text-center font-headline-lg text-headline-lg bg-surface-container border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary text-on-surface transition-all outline-none" maxlength="1" type="text"/>
+<input class="w-12 h-14 text-center font-headline-lg text-headline-lg bg-surface-container border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary text-on-surface transition-all outline-none" maxlength="1" type="text"/>
+<input class="w-12 h-14 text-center font-headline-lg text-headline-lg bg-surface-container border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary text-on-surface transition-all outline-none" maxlength="1" type="text"/>
+<input class="w-12 h-14 text-center font-headline-lg text-headline-lg bg-surface-container border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary text-on-surface transition-all outline-none" maxlength="1" type="text"/>
+</div>
+<div class="flex items-center justify-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary text-sm">timer</span>
+<span class="font-label-caps text-label-caps text-secondary">01:59 remaining</span>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="flex-1 py-3 px-4 border border-outline-variant text-on-surface font-title-md text-title-md rounded-lg hover:bg-surface-variant transition-colors flex justify-center items-center gap-2" onclick="showLogin()" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+<span>Back</span>
+</button>
+<button class="flex-2 w-full py-3 px-6 bg-gradient-to-r from-primary to-tertiary text-on-primary font-title-md text-title-md rounded-lg hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(75,226,119,0.3)] flex justify-center items-center gap-2 active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span>Verify Identity</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-8 text-center w-full">
+<p class="font-label-caps text-label-caps text-outline flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+                    Secured by Enterprise Trust Protocol
+                </p>
+</div>
+</div>
+</div>
+<script>
+        function showMFA() {
+            const loginForm = document.getElementById('loginForm');
+            const mfaSection = document.getElementById('mfaSection');
+            
+            loginForm.style.opacity = '0';
+            loginForm.style.transform = 'translateX(-2rem)';
+            
+            setTimeout(() => {
+                loginForm.style.display = 'none';
+                mfaSection.style.display = 'flex';
+                
+                // Trigger reflow
+                void mfaSection.offsetWidth;
+                
+                mfaSection.style.opacity = '1';
+                mfaSection.style.transform = 'translateX(0)';
+                
+                // Focus first input
+                const firstInput = mfaSection.querySelector('input[type="text"]');
+                if(firstInput) firstInput.focus();
+            }, 300);
+        }
+
+        function showLogin() {
+            const loginForm = document.getElementById('loginForm');
+            const mfaSection = document.getElementById('mfaSection');
+            
+            mfaSection.style.opacity = '0';
+            mfaSection.style.transform = 'translateX(2rem)';
+            
+            setTimeout(() => {
+                mfaSection.style.display = 'none';
+                loginForm.style.display = 'flex';
+                
+                // Trigger reflow
+                void loginForm.offsetWidth;
+                
+                loginForm.style.opacity = '1';
+                loginForm.style.transform = 'translateX(0)';
+            }, 300);
+        }
+
+        // Auto-advance MFA inputs
+        document.querySelectorAll('#mfaSection input').forEach((input, index, inputs) => {
+            input.addEventListener('input', function() {
+                if (this.value.length === this.maxLength) {
+                    if (index < inputs.length - 1) {
+                        inputs[index + 1].focus();
+                    }
+                }
+            });
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Backspace' && this.value.length === 0) {
+                    if (index > 0) {
+                        inputs[index - 1].focus();
+                    }
+                }
+            });
+        });
+    </script>
+</body></html>

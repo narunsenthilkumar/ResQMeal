@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FoodLink AI - Achievements</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#2623b8",
+                        "surface-dim": "#0b1326",
+                        "secondary-container": "#ec6a06",
+                        "surface-container-low": "#131b2e",
+                        "surface-container-high": "#222a3d",
+                        "outline": "#869585",
+                        "outline-variant": "#3d4a3d",
+                        "primary": "#4be277",
+                        "on-primary-fixed": "#002109",
+                        "secondary-fixed-dim": "#ffb690",
+                        "background": "#0b1326",
+                        "primary-container": "#22c55e",
+                        "on-secondary": "#552100",
+                        "on-primary-container": "#004b1e",
+                        "inverse-on-surface": "#283044",
+                        "surface-bright": "#31394d",
+                        "on-primary-fixed-variant": "#005321",
+                        "inverse-primary": "#006e2f",
+                        "surface-tint": "#4ae176",
+                        "on-background": "#dae2fd",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "on-secondary-fixed-variant": "#783200",
+                        "on-surface": "#dae2fd",
+                        "on-tertiary-fixed": "#07006c",
+                        "on-surface-variant": "#bccbb9",
+                        "primary-fixed-dim": "#4ae176",
+                        "secondary-fixed": "#ffdbca",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#2d3449",
+                        "on-secondary-container": "#4a1c00",
+                        "tertiary-container": "#a1a3ff",
+                        "on-tertiary": "#1000a9",
+                        "on-primary": "#003915",
+                        "surface-variant": "#2d3449",
+                        "on-secondary-fixed": "#341100",
+                        "secondary": "#ffb690",
+                        "primary-fixed": "#6bff8f",
+                        "error": "#ffb4ab",
+                        "surface": "#0b1326",
+                        "surface-container-lowest": "#060e20",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "tertiary-fixed": "#e1e0ff",
+                        "surface-container": "#171f33",
+                        "inverse-surface": "#dae2fd",
+                        "error-container": "#93000a",
+                        "tertiary": "#c1c2ff",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding-desktop": "32px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "container-padding-mobile": "16px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["57px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.8);
+        }
+        .ai-gradient-border {
+            position: relative;
+        }
+        .ai-gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(45deg, theme('colors.primary'), theme('colors.tertiary'));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-lg min-h-screen flex flex-col pt-16 md:pt-0 md:flex-row pb-20 md:pb-0 overflow-x-hidden">
+<!-- TopAppBar (Mobile Only) -->
+<header class="md:hidden flex items-center justify-between px-container-padding-mobile h-16 w-full fixed top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-2">
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A small circular avatar of a professional food rescuer with a green cap, set against a dark tech-focused background with subtle glowing green accents. High-quality corporate headshot style in a modern dark environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCo34olDFDple6AzsYukNFddRjupJ1giIs2scpbzHDApu1uzs4MYMi_y5oGZ5a5dtA0-N2p0X1wHTqsTpg8B9iaulV9vnglnCUroVpV8h0ELm0DEej2vr-daooMaABnrseQDdIbcEqGgYEyZYtpqpO5DJFkJfO9Lqex8q5CpsLT6gqqzVZwyNPN6W1CBGyjs3-3m06XVUJe1m5tC4f6pw8ALv3D2Vr8dgOf-W8pbr-xiYn2mhVEZIV-"/>
+<span class="font-display-lg text-headline-lg-mobile text-primary dark:text-primary tracking-tight">FoodLink AI</span>
+</div>
+<span class="material-symbols-outlined text-primary dark:text-primary" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</header>
+<!-- NavigationDrawer (Desktop Only) -->
+<nav class="hidden md:flex flex-col py-6 gap-stack-md bg-surface-container-low dark:bg-surface-container-low fixed left-0 top-0 h-full w-80 z-50 rounded-r-xl border-r border-outline-variant shadow-xl">
+<div class="px-6 mb-8 flex flex-col items-start">
+<img class="w-16 h-16 rounded-full object-cover mb-4 border-2 border-primary" data-alt="A professional high-resolution avatar of a food rescue worker named Alex Rivers. They are wearing a modern dark utility vest with subtle glowing tech elements, smiling confidently against a deep charcoal background with soft emerald green lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8T1KZJ6IdMVRFVg8LJ3bNzNHOk3nUyY9mHBm0LPjw8N_-beP8DTmEhGKI8gfs3MYqRwhqOoIa9wWwfnrjPaX7lx9ZSysj_1JZrgtVrKwSu2nEtUdLkPlpLztOB0jvWVgqZc4x-a4beJZft1KFFCzn-21t00DoE8E52FTrx9ugpYHtE_b-__1SCW0diTryeXUd7Hj94mybQJYnkwU_md8tSa6Rw3rYPnll_cQhutm52Nw_V5oqh5i7"/>
+<h2 class="font-headline-lg text-primary">Alex Rivers</h2>
+<p class="font-body-md text-on-surface-variant">Impact Level: Silver</p>
+<p class="font-label-caps text-secondary mt-1 bg-secondary/10 px-2 py-1 rounded">1.2k lbs Rescued</p>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:bg-surface-variant rounded-full mx-2 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-body-lg">My Profile</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:bg-surface-variant rounded-full mx-2 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined">route</span>
+<span class="font-body-lg">Route Optimizer</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:bg-surface-variant rounded-full mx-2 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body-lg">Inventory</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 bg-secondary-container text-on-secondary-container font-bold rounded-full mx-2 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+<span class="font-body-lg">Impact</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:bg-surface-variant rounded-full mx-2 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-lg">Settings</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:bg-surface-variant rounded-full mx-2 mt-auto transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-body-lg">Help &amp; Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-1 md:ml-80 p-container-padding-mobile md:p-container-padding-desktop max-w-7xl mx-auto w-full">
+<header class="mb-stack-lg">
+<h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary mb-2">Impact Achievements</h1>
+<p class="font-body-lg text-on-surface-variant">Track your milestones and AI-optimized rescue efficiency.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Gamification & Progress Banner -->
+<section class="lg:col-span-3 glass-card rounded-xl p-6 ai-gradient-border flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary">star</span>
+<h2 class="font-title-md text-on-surface">Current Rank: Silver Rescuer</h2>
+</div>
+<p class="font-body-md text-on-surface-variant mb-4">You are in the top 15% of rescuers this month in your region.</p>
+<div class="w-full bg-surface-container-highest rounded-full h-2 mb-2 overflow-hidden">
+<div class="bg-primary h-2 rounded-full" style="width: 75%"></div>
+</div>
+<div class="flex justify-between font-label-caps text-on-surface-variant">
+<span>Silver (Current)</span>
+<span>Gold (1,500 lbs)</span>
+</div>
+</div>
+<!-- Circular Progress Ring (Conceptual) -->
+<div class="relative w-32 h-32 flex items-center justify-center shrink-0">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle class="text-surface-container-highest" cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-secondary" cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-dasharray="282.7" stroke-dashoffset="70.67" stroke-width="8"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="font-title-md text-primary">75%</span>
+<span class="font-label-caps text-on-surface-variant">to Gold</span>
+</div>
+</div>
+</section>
+<!-- Badge Gallery -->
+<section class="lg:col-span-2 glass-card rounded-xl p-6">
+<h3 class="font-title-md text-on-surface mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">military_tech</span> Badge Collection
+                </h3>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+<!-- Unlocked Badge -->
+<div class="bg-surface-container rounded-lg p-4 flex flex-col items-center text-center border border-primary/30 relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="w-16 h-16 rounded-full bg-surface-container-low border-2 border-primary flex items-center justify-center mb-3 shadow-[0_0_15px_rgba(75,226,119,0.2)]">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<h4 class="font-title-md text-on-surface text-sm mb-1">Food Starter</h4>
+<p class="font-label-caps text-on-surface-variant text-[10px]">First 50 lbs</p>
+</div>
+<!-- Unlocked Badge -->
+<div class="bg-surface-container rounded-lg p-4 flex flex-col items-center text-center border border-[#CD7F32]/50 relative overflow-hidden group">
+<div class="absolute inset-0 bg-[#CD7F32]/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="w-16 h-16 rounded-full bg-surface-container-low border-2 border-[#CD7F32] flex items-center justify-center mb-3 shadow-[0_0_15px_rgba(205,127,50,0.2)]">
+<span class="material-symbols-outlined text-[#CD7F32] text-3xl" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+<h4 class="font-title-md text-on-surface text-sm mb-1">Bronze Rescuer</h4>
+<p class="font-label-caps text-on-surface-variant text-[10px]">500 lbs saved</p>
+</div>
+<!-- Unlocked Badge (Current) -->
+<div class="bg-surface-container rounded-lg p-4 flex flex-col items-center text-center border border-[#C0C0C0] relative overflow-hidden group ai-gradient-border">
+<div class="absolute top-2 right-2 flex space-x-1">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+</div>
+<div class="w-16 h-16 rounded-full bg-surface-container-low border-2 border-[#C0C0C0] flex items-center justify-center mb-3 shadow-[0_0_15px_rgba(192,192,192,0.3)]">
+<span class="material-symbols-outlined text-[#C0C0C0] text-3xl" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<h4 class="font-title-md text-on-surface text-sm mb-1">Silver Rescuer</h4>
+<p class="font-label-caps text-on-surface-variant text-[10px]">1,000 lbs saved</p>
+</div>
+<!-- Locked Badge -->
+<div class="bg-surface-container/50 rounded-lg p-4 flex flex-col items-center text-center border border-outline-variant border-dashed grayscale opacity-60">
+<div class="w-16 h-16 rounded-full bg-surface-container-low border-2 border-outline-variant flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-outline text-3xl">lock</span>
+</div>
+<h4 class="font-title-md text-on-surface text-sm mb-1">Gold Rescuer</h4>
+<p class="font-label-caps text-on-surface-variant text-[10px]">1,500 lbs saved</p>
+</div>
+<!-- Locked Badge -->
+<div class="bg-surface-container/50 rounded-lg p-4 flex flex-col items-center text-center border border-outline-variant border-dashed grayscale opacity-60">
+<div class="w-16 h-16 rounded-full bg-surface-container-low border-2 border-outline-variant flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-outline text-3xl">lock</span>
+</div>
+<h4 class="font-title-md text-on-surface text-sm mb-1">Platinum Hero</h4>
+<p class="font-label-caps text-on-surface-variant text-[10px]">5,000 lbs saved</p>
+</div>
+<!-- Locked Badge -->
+<div class="bg-surface-container/50 rounded-lg p-4 flex flex-col items-center text-center border border-outline-variant border-dashed grayscale opacity-60">
+<div class="w-16 h-16 rounded-full bg-surface-container-low border-2 border-outline-variant flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-outline text-3xl">lock</span>
+</div>
+<h4 class="font-title-md text-on-surface text-sm mb-1">Food Hero</h4>
+<p class="font-label-caps text-on-surface-variant text-[10px]">10,000 lbs saved</p>
+</div>
+</div>
+</section>
+<!-- Timeline & AI Insights -->
+<section class="lg:col-span-1 flex flex-col gap-gutter">
+<div class="glass-card rounded-xl p-6 flex-1">
+<h3 class="font-title-md text-on-surface mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">history</span> Recent Milestones
+                    </h3>
+<div class="relative border-l-2 border-surface-container-highest ml-3 space-y-6">
+<div class="relative pl-6">
+<div class="absolute w-3 h-3 bg-primary rounded-full -left-[7px] top-1.5 shadow-[0_0_8px_rgba(75,226,119,0.5)]"></div>
+<p class="font-label-caps text-primary mb-1">Today</p>
+<h4 class="font-title-md text-on-surface text-sm">AI Route Master</h4>
+<p class="font-body-md text-on-surface-variant text-sm">Completed 5 optimized routes flawlessly.</p>
+</div>
+<div class="relative pl-6">
+<div class="absolute w-3 h-3 bg-surface-variant border-2 border-outline rounded-full -left-[7px] top-1.5"></div>
+<p class="font-label-caps text-on-surface-variant mb-1">Oct 12, 2023</p>
+<h4 class="font-title-md text-on-surface text-sm">Silver Rescuer Reached</h4>
+<p class="font-body-md text-on-surface-variant text-sm">Surpassed 1,000 lbs of total rescued food.</p>
+</div>
+<div class="relative pl-6">
+<div class="absolute w-3 h-3 bg-surface-variant border-2 border-outline rounded-full -left-[7px] top-1.5"></div>
+<p class="font-label-caps text-on-surface-variant mb-1">Sep 28, 2023</p>
+<h4 class="font-title-md text-on-surface text-sm">Weekend Warrior</h4>
+<p class="font-body-md text-on-surface-variant text-sm">Completed 3 rescues during peak weekend hours.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden flex justify-around items-center h-20 pb-safe px-4 fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container-high/90 backdrop-blur-lg border-t border-outline-variant shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-label-caps mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">center_focus_strong</span>
+<span class="font-label-caps text-label-caps mt-1">Scan</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-label-caps text-label-caps mt-1">Donations</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1 hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+<span class="font-label-caps text-label-caps mt-1">Impact</span>
+</a>
+</nav>
+</body></html>

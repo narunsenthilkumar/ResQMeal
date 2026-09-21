@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NGO Verification - Document Upload</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#2d3449",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "secondary-fixed-dim": "#ffb690",
+                        "on-secondary": "#552100",
+                        "surface-container-high": "#222a3d",
+                        "surface-container": "#171f33",
+                        "outline": "#869585",
+                        "surface-container-lowest": "#060e20",
+                        "primary": "#4be277",
+                        "surface-container-low": "#131b2e",
+                        "on-secondary-fixed": "#341100",
+                        "primary-fixed": "#6bff8f",
+                        "surface-tint": "#4ae176",
+                        "on-tertiary-fixed": "#07006c",
+                        "primary-container": "#22c55e",
+                        "surface": "#0b1326",
+                        "error-container": "#93000a",
+                        "inverse-on-surface": "#283044",
+                        "on-surface": "#dae2fd",
+                        "tertiary-fixed": "#e1e0ff",
+                        "secondary-fixed": "#ffdbca",
+                        "on-primary": "#003915",
+                        "on-tertiary": "#1000a9",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "surface-variant": "#2d3449",
+                        "primary-fixed-dim": "#4ae176",
+                        "on-surface-variant": "#bccbb9",
+                        "on-primary-fixed-variant": "#005321",
+                        "inverse-surface": "#dae2fd",
+                        "on-tertiary-container": "#2623b8",
+                        "outline-variant": "#3d4a3d",
+                        "secondary-container": "#ec6a06",
+                        "on-secondary-container": "#4a1c00",
+                        "on-background": "#dae2fd",
+                        "surface-dim": "#0b1326",
+                        "on-primary-fixed": "#002109",
+                        "tertiary": "#c1c2ff",
+                        "surface-bright": "#31394d",
+                        "on-error": "#690005",
+                        "background": "#0b1326",
+                        "on-secondary-fixed-variant": "#783200",
+                        "on-primary-container": "#004b1e",
+                        "tertiary-container": "#a1a3ff",
+                        "inverse-primary": "#006e2f",
+                        "secondary": "#ffb690",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "stack-md": "16px",
+                        "container-padding-desktop": "32px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "container-padding-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-caps": ["JetBrains Mono"],
+                        "display-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg": ["57px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom scrollbar for deep dark theme */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0b1326; }
+        ::-webkit-scrollbar-thumb { background: #2d3449; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3d4a3d; }
+        
+        /* Subtle pulse for AI elements */
+        @keyframes subtlePulse {
+            0% { box-shadow: 0 0 0 0 rgba(75, 226, 119, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(75, 226, 119, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(75, 226, 119, 0); }
+        }
+        .ai-pulse { animation: subtlePulse 3s infinite; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen antialiased flex flex-col relative overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Ambient Background Glow -->
+<div class="fixed top-[-20%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-primary/5 blur-[120px] pointer-events-none z-0"></div>
+<div class="fixed bottom-[-20%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-tertiary/5 blur-[100px] pointer-events-none z-0"></div>
+<!-- TopAppBar Component (from JSON specs) -->
+<header class="fixed top-0 w-full bg-surface-dim dark:bg-surface-dim bg-surface-container-low border-b border-outline-variant flat no shadows z-50 flex items-center justify-between px-container-padding-mobile h-16 w-full backdrop-blur-md/80">
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:bg-surface-variant/50 transition-colors active:scale-95 duration-150 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary dark:text-primary tracking-tight font-extrabold">NGO Verification</h1>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-variant/50 transition-colors active:scale-95 duration-150 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">help_outline</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 pt-24 pb-32 px-container-padding-mobile md:px-container-padding-desktop max-w-5xl mx-auto w-full z-10 flex flex-col gap-stack-lg relative">
+<!-- Header & Context -->
+<div class="flex flex-col gap-stack-sm mb-4">
+<div class="flex items-center justify-between mb-2">
+<h2 class="font-title-md text-title-md text-on-surface">Compliance Documents</h2>
+<div class="flex items-center gap-2">
+<div class="w-16 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="w-2/4 h-full bg-primary rounded-full"></div>
+</div>
+<span class="font-label-caps text-label-caps text-secondary px-3 py-1 rounded-full bg-secondary-container/10 border border-secondary-container/20 tracking-wider">Step 2 of 4</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+                Upload your official determination letters and permits. Our AI compliance engine will automatically extract and verify details to expedite your onboarding process.
+            </p>
+</div>
+<!-- Bento Grid Layout for Documents -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Document 1: 501(c)(3) - State: Uploaded & AI Verified -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col gap-stack-md relative overflow-hidden group shadow-lg shadow-black/20">
+<!-- Decorative AI Gradient Background -->
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none"></div>
+<div class="flex items-start justify-between z-10">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-2">
+                            501(c)(3) Letter
+                            <span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Proof of tax-exempt status.</p>
+</div>
+<!-- Action Menu -->
+<button class="text-on-surface-variant hover:text-on-surface transition-colors p-2 rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Uploaded File Preview Card -->
+<div class="flex items-center gap-4 p-4 rounded-lg border border-primary/30 bg-surface-container-low z-10 mt-2 relative overflow-hidden">
+<!-- Subtle sweeping glow effect -->
+<div class="absolute top-0 left-[-100%] w-1/2 h-full bg-gradient-to-r from-transparent via-primary/10 to-transparent transform skew-x-[-20deg] animate-[sweep_4s_infinite]"></div>
+<div class="w-12 h-12 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">IRS_Det_Letter_HQ.pdf</p>
+<div class="flex items-center gap-2 mt-0.5">
+<p class="font-label-caps text-label-caps text-on-surface-variant">1.4 MB • PDF</p>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-caps text-label-caps text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+                                AI Extracted
+                            </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Document 2: Health Permit - State: Empty / Drag & Drop -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col gap-stack-md relative group hover:border-primary/40 transition-colors duration-300 shadow-lg shadow-black/20">
+<div class="z-10">
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-1">
+                        Health & Safety Permit
+                        <span class="text-error text-lg">*</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Required for food handling & transport logistics.</p>
+</div>
+<!-- Interactive Drop Zone -->
+<label class="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-outline-variant rounded-lg cursor-pointer bg-surface-container-low hover:bg-surface-variant/40 hover:border-primary/80 transition-all duration-300 relative overflow-hidden mt-2">
+<!-- Hover interaction background -->
+<div class="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="flex flex-col items-center justify-center p-6 z-10 text-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center mb-3 group-hover:bg-primary/20 transition-colors duration-300 ai-pulse">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors duration-300" style="font-variation-settings: 'FILL' 0;">cloud_upload</span>
+</div>
+<p class="mb-1 font-body-md text-body-md text-on-surface">
+<span class="font-semibold text-primary">Click to upload</span> or drag and drop
+                        </p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">SVG, PNG, JPG or PDF (MAX. 10MB)</p>
+</div>
+<input accept=".pdf,.png,.jpg,.jpeg,.svg" class="hidden" type="file"/>
+</label>
+</div>
+<!-- Optional Document: Liability Insurance (Locked State example) -->
+<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-6 flex flex-col gap-stack-md relative opacity-60 grayscale-[30%] select-none">
+<div class="flex items-start justify-between z-10">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface-variant flex items-center gap-2">
+                            Liability Insurance
+                            <span class="material-symbols-outlined text-on-surface-variant text-[18px]">lock</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Unlocks after primary verification.</p>
+</div>
+</div>
+<div class="w-full h-24 border border-dashed border-outline-variant/30 rounded-lg bg-surface-container-lowest flex items-center justify-center mt-2">
+<span class="material-symbols-outlined text-on-surface-variant opacity-50 text-3xl">do_not_disturb</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 w-full bg-surface-container/90 backdrop-blur-xl border-t border-outline-variant p-4 md:px-container-padding-desktop md:py-6 z-40">
+<div class="max-w-5xl mx-auto w-full flex justify-between items-center">
+<div class="flex items-center gap-3 hidden sm:flex">
+<span class="material-symbols-outlined text-secondary text-[20px]">info</span>
+<span class="font-body-md text-body-md text-on-surface-variant">
+                    1 of 2 required documents uploaded.
+                </span>
+</div>
+<div class="flex items-center gap-4 w-full sm:w-auto justify-end">
+<button class="font-title-md text-title-md text-on-surface hover:text-primary transition-colors px-6 py-3 rounded-full hover:bg-surface-variant/50 active:scale-95 duration-150">
+                    Save for later
+                </button>
+<!-- Disabled state styling applied until condition met, visually active here for UI demonstration -->
+<button class="bg-primary-container text-on-primary-container hover:bg-primary-fixed transition-all font-title-md text-title-md px-8 py-3 rounded-full shadow-[0_4px_20px_rgba(34,197,94,0.15)] hover:shadow-[0_4px_30px_rgba(34,197,94,0.3)] flex items-center gap-2 active:scale-95 duration-150 w-full sm:w-auto justify-center group relative overflow-hidden">
+<!-- Button internal gradient for futuristic feel -->
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transform -translate-x-full group-hover:translate-x-full transition-all duration-700 ease-in-out"></div>
+<span class="relative z-10">Continue</span>
+<span class="material-symbols-outlined relative z-10 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Injecting keyframes via style block for the subtle card animation -->
+<style>
+        @keyframes sweep {
+            0% { transform: translateX(-150%) skewX(-20deg); }
+            50% { transform: translateX(250%) skewX(-20deg); }
+            100% { transform: translateX(250%) skewX(-20deg); }
+        }
+    </style>
+</body></html>

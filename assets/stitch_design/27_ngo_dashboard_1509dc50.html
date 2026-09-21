@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FoodLink AI - NGO Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed": "#07006c",
+                      "on-tertiary-container": "#2623b8",
+                      "tertiary-fixed": "#e1e0ff",
+                      "secondary": "#ffb690",
+                      "outline-variant": "#3d4a3d",
+                      "secondary-container": "#ec6a06",
+                      "secondary-fixed": "#ffdbca",
+                      "surface-container-highest": "#2d3449",
+                      "primary-fixed": "#6bff8f",
+                      "surface-dim": "#0b1326",
+                      "secondary-fixed-dim": "#ffb690",
+                      "on-secondary-fixed-variant": "#783200",
+                      "surface-container-lowest": "#060e20",
+                      "on-background": "#dae2fd",
+                      "tertiary-container": "#a1a3ff",
+                      "on-primary-fixed-variant": "#005321",
+                      "on-tertiary-fixed-variant": "#2f2ebe",
+                      "on-error-container": "#ffdad6",
+                      "outline": "#869585",
+                      "on-error": "#690005",
+                      "primary-container": "#22c55e",
+                      "on-surface": "#dae2fd",
+                      "primary": "#4be277",
+                      "on-primary-container": "#004b1e",
+                      "tertiary": "#c1c2ff",
+                      "primary-fixed-dim": "#4ae176",
+                      "surface-container-low": "#131b2e",
+                      "surface-bright": "#31394d",
+                      "surface-variant": "#2d3449",
+                      "on-secondary-container": "#4a1c00",
+                      "inverse-on-surface": "#283044",
+                      "on-surface-variant": "#bccbb9",
+                      "inverse-primary": "#006e2f",
+                      "surface-container": "#171f33",
+                      "on-secondary-fixed": "#341100",
+                      "surface": "#0b1326",
+                      "on-primary-fixed": "#002109",
+                      "background": "#0b1326",
+                      "on-secondary": "#552100",
+                      "surface-tint": "#4ae176",
+                      "error-container": "#93000a",
+                      "on-primary": "#003915",
+                      "tertiary-fixed-dim": "#c0c1ff",
+                      "on-tertiary": "#1000a9",
+                      "inverse-surface": "#dae2fd",
+                      "surface-container-high": "#222a3d",
+                      "error": "#ffb4ab"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-md": "16px",
+                      "gutter": "24px",
+                      "container-padding-desktop": "32px",
+                      "container-padding-mobile": "16px",
+                      "unit": "8px",
+                      "stack-sm": "8px",
+                      "stack-lg": "32px"
+              },
+              "fontFamily": {
+                      "title-md": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "title-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "57px",
+                              {
+                                      "lineHeight": "64px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .ai-gradient-border {
+            position: relative;
+        }
+        .ai-gradient-border::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(45deg, #4be277, #ec6a06);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0.5;
+            animation: border-rotate 4s linear infinite;
+        }
+        @keyframes border-rotate {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.5s ease-in-out;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-md pb-24 md:pb-0 pt-16 md:pt-0 flex flex-col md:flex-row">
+<!-- Mobile TopAppBar -->
+<header class="md:hidden fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant shadow-sm flex items-center justify-between px-container-padding-mobile h-16 w-full">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A small circular profile picture of an NGO professional, neutral lighting, dark background, highly detailed 8k resolution, suitable for a futuristic app interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCElEwwmmzjd5wLipA79x2EnelwsdHNxuMCDo6tjZDA9icChrh8gL701HObPcgo4hQ4TWrS5OZFziuoa7q9NyJMDwgFqdFl2us2yHj4kWAY5wz0OQqGNYr-_ZtE2ioAq0U-B0sg-UmAV3_l6pOC44YnKkNY29pKDdlf7hHdXmmy0W1qxM1rxogivnYUmzLgj_kzkPEMEQsXl4nBnwhJ3dLT5oQwlaLpUNMITkhMfoLR71A0hydyL60n"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-display-lg text-primary tracking-tight">FoodLink AI</h1>
+<button class="text-primary hover:bg-surface-bright transition-colors active:scale-95 transition-transform p-2 rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+</header>
+<!-- Desktop Navigation Drawer -->
+<nav class="hidden md:flex flex-col py-6 gap-stack-md bg-surface-container-low border-r border-outline-variant shadow-xl w-80 h-screen sticky top-0">
+<div class="px-gutter mb-6">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">FoodLink AI</h1>
+</div>
+<div class="flex flex-col gap-2 px-4">
+<a class="bg-secondary-container text-on-secondary-container font-bold rounded-full mx-2 flex items-center gap-4 px-4 py-3 transition-all duration-300 ease-in-out hover:bg-surface-bright" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-lg text-body-lg">Dashboard</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant rounded-full mx-2 flex items-center gap-4 px-4 py-3 transition-all duration-300 ease-in-out hover:bg-surface-bright" href="#">
+<span class="material-symbols-outlined">center_focus_strong</span>
+<span class="font-body-lg text-body-lg">Scan</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant rounded-full mx-2 flex items-center gap-4 px-4 py-3 transition-all duration-300 ease-in-out hover:bg-surface-bright" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-body-lg text-body-lg">Donations</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant rounded-full mx-2 flex items-center gap-4 px-4 py-3 transition-all duration-300 ease-in-out hover:bg-surface-bright" href="#">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="font-body-lg text-body-lg">Impact</span>
+</a>
+</div>
+<div class="mt-auto px-4">
+<div class="flex items-center gap-4 px-4 py-3 border-t border-outline-variant pt-6">
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A small circular profile picture of an NGO professional, neutral lighting, dark background, highly detailed 8k resolution, suitable for a futuristic app interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAot4a2HqNwXZSxKHNyhPU5n76sW4Lo_UzBp2-6GZMsk9u8BHy2YhfP6XTFyEGNlSV-EAR8ex_c7-KhOMEjRpNqV6d8P_5tByvNagA39Yi2NIylYiIzlHsbnu2QwZyqA-KGxvL4esWWp4Nf-9ivcvsxFGI_1gJGwlHRc_nq7Q-hcKnjJu0H_3D9N-sP7_SXcZsyu0655pT8zB579x-G-iwla52jpFscMGROrdMTeHEVtk-oR8Uri6d2"/>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Alex Rivers</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">Silver Tier</div>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop py-gutter flex flex-col gap-stack-lg">
+<!-- Top Section: Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Storage Capacity -->
+<div class="md:col-span-5 glass-panel rounded-xl p-6 flex flex-col relative overflow-hidden ai-gradient-border">
+<div class="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-6xl">inventory_2</span>
+</div>
+<h2 class="font-title-md text-title-md text-on-surface mb-2">Storage Capacity</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Current Facility Usage</p>
+<div class="flex items-center justify-center flex-1">
+<div class="relative w-40 h-40">
+<svg class="w-full h-full" viewbox="0 0 120 120">
+<!-- Background Circle -->
+<circle class="text-surface-variant stroke-current" cx="60" cy="60" fill="transparent" r="50" stroke-width="12"></circle>
+<!-- Progress Circle (64% = 3200/5000) -->
+<circle class="text-primary stroke-current progress-ring__circle" cx="60" cy="60" fill="transparent" r="50" stroke-dasharray="314.159" stroke-dashoffset="113.097" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-lg text-headline-lg text-on-surface">64%</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">FULL</span>
+</div>
+</div>
+</div>
+<div class="mt-6 flex justify-between items-center text-sm">
+<span class="text-on-surface"><strong class="text-primary">3,200</strong> lbs used</span>
+<span class="text-on-surface-variant">5,000 lbs max</span>
+</div>
+</div>
+<!-- Metrics Column -->
+<div class="md:col-span-3 flex flex-col gap-gutter">
+<!-- Deliveries Card -->
+<div class="glass-panel rounded-xl p-6 flex-1 flex flex-col justify-center transition-transform hover:-translate-y-1 hover:shadow-[0_0_15px_rgba(75,226,119,0.1)]">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">local_shipping</span>
+<h3 class="font-body-md text-body-md text-on-surface-variant">Today's Deliveries</h3>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface">14</div>
+<div class="font-label-caps text-label-caps text-primary flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> +3 from yesterday
+                    </div>
+</div>
+<!-- Pending Requests -->
+<div class="glass-panel rounded-xl p-6 flex-1 flex flex-col justify-center transition-transform hover:-translate-y-1 hover:shadow-[0_0_15px_rgba(236,106,6,0.1)]">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-secondary-container bg-secondary-container/10 p-2 rounded-lg">pending_actions</span>
+<h3 class="font-body-md text-body-md text-on-surface-variant">Pending Requests</h3>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface">8</div>
+<div class="font-label-caps text-label-caps text-secondary-container flex items-center gap-1 mt-2">
+                        Requires Action
+                    </div>
+</div>
+</div>
+<!-- Nearby Donors Map Preview -->
+<div class="md:col-span-4 glass-panel rounded-xl flex flex-col overflow-hidden relative">
+<div class="p-6 pb-4 z-10 bg-gradient-to-b from-surface-container-high/90 to-transparent absolute top-0 w-full">
+<h2 class="font-title-md text-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container">location_on</span>
+                        Active Donors Nearby
+                    </h2>
+</div>
+<!-- Static Map Background (Simulated) -->
+<div class="absolute inset-0 w-full h-full bg-surface-dim opacity-50 z-0"></div>
+<img class="absolute inset-0 w-full h-full object-cover z-0 opacity-40 mix-blend-screen" data-alt="A stylized, dark-mode 3D map interface showing a city grid. The map features glowing emerald green and burnt orange neon routes and location pins indicating active nodes. High-tech, futuristic aesthetic, detailed 8k render." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXTYqsFv266l6kkD1jXIcw9lkUnPQsDd59AJ8Bw10o3y3uR98AGZaVO49DjfOS1TtOv-3S9JnrKnxYdCW-fDg0eZEUY5hFj4iUBAbXKfx5fPPJ9VwiekUWQV7uqbttJS9yApjwuhDmY-c1YdGRneq5chwFqd2A-TOtAt6r4nj-EvC_LFZfZwWUqBO3aMoIbSsP2YUt_tdAlyUiHq1MNKssAaLTvCxnxVx-2Q5fbctR6cCpJSeSvCrq"/>
+<!-- Map Overlay Elements -->
+<div class="relative z-10 flex-1 flex flex-col justify-end p-4">
+<div class="flex gap-2 mb-4 justify-center">
+<!-- Simulated Pins -->
+<div class="w-3 h-3 rounded-full bg-primary animate-pulse shadow-[0_0_10px_#4be277]"></div>
+<div class="w-3 h-3 rounded-full bg-secondary-container shadow-[0_0_10px_#ec6a06] translate-y-[-20px] translate-x-[40px]"></div>
+<div class="w-3 h-3 rounded-full bg-primary animate-pulse shadow-[0_0_10px_#4be277] translate-y-[-40px] translate-x-[-30px]"></div>
+</div>
+<button class="w-full py-3 px-4 bg-surface-container-highest/80 backdrop-blur-sm border border-outline-variant rounded-lg text-on-surface font-title-md text-title-md hover:bg-surface-bright transition-colors flex items-center justify-center gap-2">
+                        View Live Map <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Bottom Section: Available Donations List -->
+<section class="flex flex-col gap-stack-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-lg text-headline-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">radar</span>
+                    Available Donations
+                </h2>
+<button class="font-label-caps text-label-caps text-primary hover:text-primary-fixed transition-colors flex items-center">
+                    FILTER <span class="material-symbols-outlined text-[16px]">filter_list</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Donation Card 1 -->
+<div class="glass-panel rounded-xl p-6 flex flex-col gap-4 border-l-4 border-l-primary hover:bg-surface-container-low transition-colors group">
+<div class="flex justify-between items-start">
+<div>
+<div class="font-label-caps text-label-caps px-2 py-1 bg-primary/10 text-primary rounded inline-block mb-2">PRODUCE</div>
+<h3 class="font-title-md text-title-md text-on-surface">Fresh Vegetables Mixed</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Whole Foods Market</p>
+</div>
+<div class="text-right">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface block">150<span class="text-sm text-on-surface-variant">lbs</span></span>
+</div>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant text-sm mt-auto pt-4 border-t border-outline-variant/30">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">schedule</span> Expires in 4h</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">directions_car</span> 2.4 mi</span>
+</div>
+<button class="w-full mt-2 py-3 bg-primary text-on-primary-container font-title-md text-title-md rounded-lg hover:bg-primary-fixed transition-colors active:scale-95 shadow-[0_0_15px_rgba(75,226,119,0.2)]">
+                        Accept Donation
+                    </button>
+</div>
+<!-- Donation Card 2 -->
+<div class="glass-panel rounded-xl p-6 flex flex-col gap-4 border-l-4 border-l-secondary-container hover:bg-surface-container-low transition-colors group">
+<div class="flex justify-between items-start">
+<div>
+<div class="font-label-caps text-label-caps px-2 py-1 bg-secondary-container/10 text-secondary-container rounded inline-block mb-2">BAKERY</div>
+<h3 class="font-title-md text-title-md text-on-surface">Assorted Bread &amp; Pastries</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Local Bakery</p>
+</div>
+<div class="text-right">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface block">45<span class="text-sm text-on-surface-variant">lbs</span></span>
+</div>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant text-sm mt-auto pt-4 border-t border-outline-variant/30">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px] text-secondary-container">schedule</span> URGENT - 1h</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">directions_car</span> 0.8 mi</span>
+</div>
+<button class="w-full mt-2 py-3 bg-surface-container-highest border border-secondary-container text-secondary-container font-title-md text-title-md rounded-lg hover:bg-secondary-container/10 transition-colors active:scale-95">
+                        Accept Donation
+                    </button>
+</div>
+<!-- Donation Card 3 -->
+<div class="glass-panel rounded-xl p-6 flex flex-col gap-4 border-l-4 border-l-primary hover:bg-surface-container-low transition-colors group opacity-80">
+<div class="flex justify-between items-start">
+<div>
+<div class="font-label-caps text-label-caps px-2 py-1 bg-primary/10 text-primary rounded inline-block mb-2">DAIRY</div>
+<h3 class="font-title-md text-title-md text-on-surface">Milk &amp; Cheese Pallet</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">City Distribution Co.</p>
+</div>
+<div class="text-right">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface block">320<span class="text-sm text-on-surface-variant">lbs</span></span>
+</div>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant text-sm mt-auto pt-4 border-t border-outline-variant/30">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">schedule</span> Expires tomorrow</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">directions_car</span> 5.1 mi</span>
+</div>
+<button class="w-full mt-2 py-3 bg-surface-container-highest border border-outline-variant text-on-surface font-title-md text-title-md rounded-lg hover:bg-surface-bright transition-colors active:scale-95">
+                        Accept Donation
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Mobile BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container/90 backdrop-blur-lg border-t border-outline-variant shadow-lg flex justify-around items-center h-20 pb-safe px-4 pb-2">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-caps text-label-caps mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">center_focus_strong</span>
+<span class="font-label-caps text-label-caps mt-1">Scan</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-label-caps text-label-caps mt-1">Donations</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="font-label-caps text-label-caps mt-1">Impact</span>
+</a>
+</nav>
+</body></html>

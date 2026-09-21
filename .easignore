@@ -1,0 +1,11 @@
+# EAS Build ignore patterns
+# Isolate FoodLoop_ai project from parent directory files
+
+node_modules/
+.expo/
+dist/
+web-build/
+android/
+ios/
+.git/
+*.log

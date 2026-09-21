@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FoodLink AI - Donation Tracking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline": "#869585",
+                      "on-primary-fixed-variant": "#005321",
+                      "on-tertiary-fixed": "#07006c",
+                      "primary": "#4be277",
+                      "secondary-fixed": "#ffdbca",
+                      "inverse-primary": "#006e2f",
+                      "surface": "#0b1326",
+                      "outline-variant": "#3d4a3d",
+                      "secondary": "#ffb690",
+                      "on-tertiary-container": "#2623b8",
+                      "background": "#0b1326",
+                      "surface-bright": "#31394d",
+                      "surface-container-highest": "#2d3449",
+                      "surface-variant": "#2d3449",
+                      "on-secondary-fixed-variant": "#783200",
+                      "tertiary": "#c1c2ff",
+                      "on-error": "#690005",
+                      "surface-dim": "#0b1326",
+                      "tertiary-container": "#a1a3ff",
+                      "on-secondary-fixed": "#341100",
+                      "surface-tint": "#4ae176",
+                      "on-background": "#dae2fd",
+                      "primary-fixed": "#6bff8f",
+                      "surface-container-lowest": "#060e20",
+                      "surface-container-low": "#131b2e",
+                      "primary-container": "#22c55e",
+                      "error": "#ffb4ab",
+                      "inverse-surface": "#dae2fd",
+                      "primary-fixed-dim": "#4ae176",
+                      "on-secondary-container": "#4a1c00",
+                      "secondary-fixed-dim": "#ffb690",
+                      "tertiary-fixed": "#e1e0ff",
+                      "on-tertiary-fixed-variant": "#2f2ebe",
+                      "on-surface-variant": "#bccbb9",
+                      "on-primary": "#003915",
+                      "secondary-container": "#ec6a06",
+                      "on-primary-fixed": "#002109",
+                      "on-primary-container": "#004b1e",
+                      "surface-container-high": "#222a3d",
+                      "on-surface": "#dae2fd",
+                      "inverse-on-surface": "#283044",
+                      "on-secondary": "#552100",
+                      "surface-container": "#171f33",
+                      "tertiary-fixed-dim": "#c0c1ff",
+                      "on-tertiary": "#1000a9",
+                      "on-error-container": "#ffdad6",
+                      "error-container": "#93000a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-padding-mobile": "16px",
+                      "container-padding-desktop": "32px",
+                      "stack-sm": "8px",
+                      "stack-lg": "32px",
+                      "stack-md": "16px",
+                      "unit": "8px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "title-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "57px",
+                              {
+                                      "lineHeight": "64px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "title-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-lg antialiased min-h-screen pb-24 md:pb-0 pt-16 md:pt-0 flex flex-col md:flex-row">
+<!-- TopAppBar (Mobile) -->
+<header class="md:hidden bg-surface dark:bg-surface fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant shadow-sm flex items-center justify-between px-container-padding-mobile h-16 w-full">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform text-primary dark:text-primary" onclick="history.back()">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tight text-primary dark:text-primary">Donation #8492</h1>
+</div>
+<button class="hover:bg-surface-bright transition-colors active:scale-95 transition-transform w-10 h-10 rounded-full flex items-center justify-center text-primary dark:text-primary">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</header>
+<!-- NavigationDrawer (Desktop) -->
+<nav class="hidden md:flex flex-col py-6 gap-stack-md bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant shadow-xl fixed left-0 top-0 h-full w-80 z-50 rounded-r-xl">
+<div class="px-container-padding-desktop mb-8">
+<div class="flex items-center gap-4 left_align">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-primary">
+<img class="w-full h-full object-cover" data-alt="Professional profile picture of a rescuer named Alex Rivers, smiling warmly in a dark futuristic logistics warehouse setting. Soft cinematic lighting highlights their face." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkIcCpVswst57Zj6ByunaX2JoVJUdbh5jb4OX2pPGwC-a9OgY7BgbApdHI0B9gRbOhswVX9USlWi5P_WdPz2E8OkVTXMJDxYauiP61UFsC9zi18oqJBfa4G2cq9M0owEzyROh0v5uE0xsAGTT0RsWNCyrmPUdX1DHGMePDaLgmd0NRYWxAE3P2qIP9AMRjonU9pmKgBMsTQlwST94Y71KQqFL7P-HHWME3DU2xa_WqthcJxt5ySdEY"/>
+</div>
+<div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary">Alex Rivers</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Impact Level: Silver</p>
+<p class="font-label-caps text-label-caps text-primary mt-1">1.2k lbs Rescued</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 flex-grow px-4">
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-full mx-2 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-title-md text-title-md">My Profile</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-full mx-2 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="route">route</span>
+<span class="font-title-md text-title-md">Route Optimizer</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-full mx-2 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-title-md text-title-md">Inventory</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 bg-secondary-container text-on-secondary-container font-bold rounded-full mx-2 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+<span class="font-title-md text-title-md">Donations</span>
+</a>
+<div class="mt-auto flex flex-col gap-2">
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-full mx-2 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-title-md text-title-md">Settings</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-full mx-2 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="font-title-md text-title-md">Help &amp; Support</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-80 flex flex-col p-container-padding-mobile md:p-container-padding-desktop gap-gutter max-w-[1200px] mx-auto w-full">
+<!-- Desktop Header -->
+<div class="hidden md:flex justify-between items-end mb-4 border-b border-outline-variant pb-4">
+<div>
+<p class="font-label-caps text-label-caps text-primary mb-1 uppercase">Live Tracking</p>
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight">Donation #8492</h1>
+</div>
+<div class="flex gap-4">
+<button class="bg-surface-container-high border border-outline-variant hover:bg-surface-bright text-on-surface px-6 py-3 rounded-full font-title-md text-title-md transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-error" data-icon="cancel">cancel</span>
+                    Cancel
+                </button>
+<button class="bg-surface-container-high border border-outline-variant hover:bg-surface-bright text-on-surface px-6 py-3 rounded-full font-title-md text-title-md transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="qr_code_scanner">qr_code_scanner</span>
+                    Show QR
+                </button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Map Column (Bento Left) -->
+<div class="lg:col-span-7 flex flex-col gap-gutter">
+<!-- Map Card -->
+<div class="bg-surface-container rounded-xl overflow-hidden shadow-lg border border-outline-variant relative flex-grow min-h-[400px]">
+<!-- Google Maps Placeholder -->
+<img class="w-full h-full object-cover absolute inset-0" data-alt="A detailed overhead satellite view map of a bustling city center at night. The map has a dark mode aesthetic with glowing neon green and deep blue traffic lines. A bright green pin marks a location." data-location="New York City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXfH5H9STI3etQDAMlduORmHb7i3SdRhALjV5g3E8RAOOjAI9Rng1LeedOHqER5-ssnD8vauTgMaw9f8N_cTziZze0PdPwfcnIrGQZfpqWKbHEDWEmU1bGFeYD5ir92QzPKQEAxlKPnuQyjvwdBUpeHGsjKXp873ZS2sDVA1V9lPh2XfIG1FcRcOBCRXdV0w9S2Wssv2v-rAYF0WhktI55XM0NSNqtwT1kGQBzLWUGnwZHqyJi5F6b"/>
+<!-- Overlay UI on Map -->
+<div class="absolute top-4 left-4 bg-surface/90 backdrop-blur-md rounded-lg p-4 border border-outline-variant shadow-lg flex items-center gap-4">
+<div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="directions_car">directions_car</span>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Est. Arrival</p>
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-primary font-bold">14 mins</p>
+</div>
+</div>
+<!-- AI Suggestion overlay -->
+<div class="absolute bottom-4 left-4 right-4 bg-surface-glass backdrop-blur-xl rounded-xl p-4 border border-primary-fixed/30 shadow-[0_0_15px_rgba(75,226,119,0.1)] flex items-center gap-4">
+<div class="bg-gradient-to-r from-primary to-tertiary-container w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-surface-lowest text-xl" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">AI Route Optimized</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Driver is avoiding traffic on Main St. saving 8 mins.</p>
+</div>
+</div>
+</div>
+<!-- Volunteer Profile Card -->
+<div class="bg-surface-container rounded-xl p-6 shadow-lg border border-outline-variant flex flex-col md:flex-row items-center gap-6 justify-between">
+<div class="flex items-center gap-4 w-full md:w-auto">
+<div class="relative">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-primary">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a delivery driver wearing a high-vis vest in a dark urban environment. The lighting is dramatic and moody, emphasizing a trustworthy and diligent expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBIevkNNCoo4iRxVaRH1xt_4DdRo51wDUrqbx0Orvzr6exJZQT1azzEKLrH_UBvS5BEYXHQqSrp16QrV8ErLMUzKDRg8l9QdD2brjd1uRThUY_YaQ0HPqRvdcgm1ApBLoONjXQoMY9qA0n5WPgl6a6_7hkZEW5XQYdqNE657uvGq2L3v35LBpqVV9cb89UeI7iFHcCmjGveCKJUen-ROUVhfwbydZZs5rIhrsm-8PE9M4x77mzzAFu"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-surface rounded-full p-1 border border-outline-variant">
+<div class="w-4 h-4 bg-primary rounded-full animate-pulse"></div>
+</div>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">Marcus Johnson</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1">
+                                4.9 <span class="material-symbols-outlined text-secondary text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span> (124 deliveries)
+                            </p>
+<p class="font-label-caps text-label-caps text-primary mt-1 bg-primary/10 inline-block px-2 py-0.5 rounded">Assigned Volunteer</p>
+</div>
+</div>
+<div class="flex gap-4 w-full md:w-auto justify-end">
+<button class="bg-surface-bright hover:bg-surface-variant border border-outline-variant text-on-surface w-12 h-12 rounded-full flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+</button>
+<button class="bg-primary hover:bg-primary-fixed text-on-primary w-12 h-12 rounded-full flex items-center justify-center transition-colors shadow-[0_0_15px_rgba(75,226,119,0.2)]">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right Column (Timeline & Info) -->
+<div class="lg:col-span-5 flex flex-col gap-gutter">
+<!-- Status Header -->
+<div class="bg-surface-container rounded-xl p-6 shadow-lg border border-outline-variant border-l-4 border-l-primary flex justify-between items-center">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-1">Current Status</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary font-bold">In Transit</h2>
+</div>
+<div class="bg-primary/20 text-primary w-14 h-14 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl" data-icon="local_shipping">local_shipping</span>
+</div>
+</div>
+<!-- Vertical Stepper (Timeline) -->
+<div class="bg-surface-container rounded-xl p-6 shadow-lg border border-outline-variant flex-grow">
+<h3 class="font-title-md text-title-md text-on-surface font-bold mb-6">Tracking Timeline</h3>
+<div class="relative pl-8">
+<!-- Vertical Line -->
+<div class="absolute left-[11px] top-2 bottom-6 w-0.5 bg-outline-variant"></div>
+<!-- Active Progress Line -->
+<div class="absolute left-[11px] top-2 h-[50%] w-0.5 bg-primary"></div>
+<!-- Step 1: Confirmed -->
+<div class="relative mb-8">
+<div class="absolute -left-8 top-1 w-6 h-6 rounded-full bg-primary flex items-center justify-center border-4 border-surface-container z-10">
+<span class="material-symbols-outlined text-[12px] text-on-primary" data-icon="check" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface">Donation Confirmed</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Whole Foods Market - 10:45 AM</p>
+</div>
+<!-- Step 2: Picked Up -->
+<div class="relative mb-8">
+<div class="absolute -left-8 top-1 w-6 h-6 rounded-full bg-primary flex items-center justify-center border-4 border-surface-container z-10">
+<span class="material-symbols-outlined text-[12px] text-on-primary" data-icon="check" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface">Picked Up</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Driver assigned: Marcus J. - 11:15 AM</p>
+</div>
+<!-- Step 3: In Transit (Active) -->
+<div class="relative mb-8">
+<div class="absolute -left-8 top-1 w-6 h-6 rounded-full bg-surface-container border-2 border-primary flex items-center justify-center z-10 shadow-[0_0_10px_rgba(75,226,119,0.3)]">
+<div class="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-bold">In Transit</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">En route to City Harvest NGO</p>
+<!-- Expandable Info (AI Suggestion style) -->
+<div class="mt-3 bg-surface-bright rounded-lg p-3 border border-outline-variant flex gap-3 items-start">
+<span class="material-symbols-outlined text-secondary text-sm mt-0.5" data-icon="info">info</span>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Temperature monitoring active. Cargo holding steady at 38°F.</p>
+</div>
+</div>
+<!-- Step 4: Delivered -->
+<div class="relative">
+<div class="absolute -left-8 top-1 w-6 h-6 rounded-full bg-surface-container border-2 border-outline-variant flex items-center justify-center z-10">
+</div>
+<h4 class="font-title-md text-title-md text-on-surface-variant">Delivered</h4>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-50">Pending arrival</p>
+</div>
+</div>
+</div>
+<!-- NGO Details Card -->
+<div class="bg-surface-glass rounded-xl p-6 shadow-lg border border-outline-variant">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-4">Destination</h3>
+<div class="flex gap-4">
+<div class="w-12 h-12 bg-secondary-container rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="storefront">storefront</span>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-on-surface font-bold">City Harvest Center</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-2">123 Charity Ave, New York, NY</p>
+<p class="font-label-caps text-label-caps text-tertiary">Receiving Contact: Sarah M. (Front Desk)</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Mobile Actions (Hidden on Desktop) -->
+<div class="md:hidden flex gap-4 mt-auto border-t border-outline-variant pt-4 pb-4">
+<button class="flex-1 bg-surface-container-high border border-outline-variant hover:bg-surface-bright text-on-surface py-3 rounded-full font-title-md text-title-md transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-error" data-icon="cancel">cancel</span>
+                Cancel
+            </button>
+<button class="flex-1 bg-primary hover:bg-primary-fixed text-on-primary py-3 rounded-full font-title-md text-title-md transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="qr_code_scanner">qr_code_scanner</span>
+                QR Code
+            </button>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden bg-surface-container dark:bg-surface-container fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container-high/90 backdrop-blur-lg border-t border-outline-variant shadow-lg flex justify-around items-center h-20 pb-safe px-4">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-label-caps mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="center_focus_strong">center_focus_strong</span>
+<span class="font-label-caps text-label-caps mt-1">Scan</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1 hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+<span class="font-label-caps text-label-caps mt-1">Donations</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+<span class="font-label-caps text-label-caps mt-1">Impact</span>
+</a>
+</nav>
+</body></html>

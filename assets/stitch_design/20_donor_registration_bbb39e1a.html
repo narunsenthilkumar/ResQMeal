@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>FoodLink AI - Register</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline": "#869585",
+                      "on-primary-fixed-variant": "#005321",
+                      "on-tertiary-fixed": "#07006c",
+                      "primary": "#4be277",
+                      "secondary-fixed": "#ffdbca",
+                      "inverse-primary": "#006e2f",
+                      "surface": "#0b1326",
+                      "outline-variant": "#3d4a3d",
+                      "secondary": "#ffb690",
+                      "on-tertiary-container": "#2623b8",
+                      "background": "#0b1326",
+                      "surface-bright": "#31394d",
+                      "surface-container-highest": "#2d3449",
+                      "surface-variant": "#2d3449",
+                      "on-secondary-fixed-variant": "#783200",
+                      "tertiary": "#c1c2ff",
+                      "on-error": "#690005",
+                      "surface-dim": "#0b1326",
+                      "tertiary-container": "#a1a3ff",
+                      "on-secondary-fixed": "#341100",
+                      "surface-tint": "#4ae176",
+                      "on-background": "#dae2fd",
+                      "primary-fixed": "#6bff8f",
+                      "surface-container-lowest": "#060e20",
+                      "surface-container-low": "#131b2e",
+                      "primary-container": "#22c55e",
+                      "error": "#ffb4ab",
+                      "inverse-surface": "#dae2fd",
+                      "primary-fixed-dim": "#4ae176",
+                      "on-secondary-container": "#4a1c00",
+                      "secondary-fixed-dim": "#ffb690",
+                      "tertiary-fixed": "#e1e0ff",
+                      "on-tertiary-fixed-variant": "#2f2ebe",
+                      "on-surface-variant": "#bccbb9",
+                      "on-primary": "#003915",
+                      "secondary-container": "#ec6a06",
+                      "on-primary-fixed": "#002109",
+                      "on-primary-container": "#004b1e",
+                      "surface-container-high": "#222a3d",
+                      "on-surface": "#dae2fd",
+                      "inverse-on-surface": "#283044",
+                      "on-secondary": "#552100",
+                      "surface-container": "#171f33",
+                      "tertiary-fixed-dim": "#c0c1ff",
+                      "on-tertiary": "#1000a9",
+                      "on-error-container": "#ffdad6",
+                      "error-container": "#93000a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-padding-mobile": "16px",
+                      "container-padding-desktop": "32px",
+                      "stack-sm": "8px",
+                      "stack-lg": "32px",
+                      "stack-md": "16px",
+                      "unit": "8px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "title-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "57px",
+                              {
+                                      "lineHeight": "64px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "title-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .input-floating-label:focus-within label,
+        .input-floating-label input:not(:placeholder-shown) + label {
+            transform: translateY(-12px) scale(0.75);
+            color: #4be277; /* primary color */
+        }
+        
+        input[type="file"]::file-selector-button {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-lg antialiased min-h-screen pb-12 selection:bg-primary-container selection:text-on-primary-container">
+<div class="max-w-md mx-auto w-full relative">
+<!-- Header Illustration -->
+<div class="w-full h-48 bg-surface-container-high rounded-b-3xl relative overflow-hidden shadow-lg border-b border-outline-variant flex items-end justify-start p-container-padding-mobile">
+<div class="absolute inset-0 z-0 bg-cover bg-center opacity-60" data-alt="A high-quality digital illustration in a futuristic flat-vector style showing diverse community members collaborating around crates of fresh produce at night. The scene is illuminated by warm, glowing streetlights and neon accents in vibrant greens and deep oranges, set against a dark charcoal cityscape backdrop. The mood is hopeful, urgent, and highly technological." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAtnqh3p03jfFqDdSgIuikgm95Wn6fNyHL1gjR78zKtrcSfsu7FJckzH2OxGDllr6F3Xef0jmNRqP-ml0GNWQZJoT6LNBySjkCOcvmMfCFGpc89kdTv1J1M_fhF-VlBJ7IN1IFL1FHUqvjA5ujvhz5AriSJgt0NXDrggM77IerBYMG3t18XYBQxsYSKsGk6ZwM6ADVSDIdMME2UomITSj7lbgPxJTlIY5Z1U7LND7jwN5oBbkbaPlRq')"></div>
+<div class="absolute inset-0 z-10 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+<div class="relative z-20 flex flex-col gap-stack-sm">
+<span class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Food Donor Access</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Join FoodLink AI</h1>
+</div>
+</div>
+<!-- Registration Form Container -->
+<div class="px-container-padding-mobile mt-stack-md flex flex-col gap-stack-lg">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Partner with us to optimize surplus food redistribution and reduce waste in your community.
+            </p>
+<form class="flex flex-col gap-stack-md" onsubmit="event.preventDefault();">
+<!-- Basic Info Section -->
+<div class="flex flex-col gap-stack-sm">
+<div class="relative input-floating-label bg-surface-container-highest rounded-t-md border-b-2 border-outline-variant hover:bg-surface-bright focus-within:border-primary transition-colors">
+<input class="w-full bg-transparent border-none text-on-surface font-body-lg pt-6 pb-2 px-4 focus:ring-0 peer" id="businessName" placeholder=" " required="" type="text"/>
+<label class="absolute left-4 top-4 text-on-surface-variant font-body-md transition-all duration-200 pointer-events-none origin-left" for="businessName">Restaurant/Business Name</label>
+</div>
+<div class="relative input-floating-label bg-surface-container-highest rounded-t-md border-b-2 border-outline-variant hover:bg-surface-bright focus-within:border-primary transition-colors">
+<input class="w-full bg-transparent border-none text-on-surface font-body-lg pt-6 pb-2 px-4 focus:ring-0 peer" id="ownerName" placeholder=" " required="" type="text"/>
+<label class="absolute left-4 top-4 text-on-surface-variant font-body-md transition-all duration-200 pointer-events-none origin-left" for="ownerName">Owner Name</label>
+</div>
+<div class="relative input-floating-label bg-surface-container-highest rounded-t-md border-b-2 border-outline-variant hover:bg-surface-bright focus-within:border-primary transition-colors">
+<input class="w-full bg-transparent border-none text-on-surface font-body-lg pt-6 pb-2 px-4 focus:ring-0 peer" id="email" placeholder=" " required="" type="email"/>
+<label class="absolute left-4 top-4 text-on-surface-variant font-body-md transition-all duration-200 pointer-events-none origin-left" for="email">Email Address</label>
+</div>
+<div class="relative input-floating-label bg-surface-container-highest rounded-t-md border-b-2 border-outline-variant hover:bg-surface-bright focus-within:border-primary transition-colors">
+<input class="w-full bg-transparent border-none text-on-surface font-body-lg pt-6 pb-2 px-4 focus:ring-0 peer" id="mobile" placeholder=" " required="" type="tel"/>
+<label class="absolute left-4 top-4 text-on-surface-variant font-body-md transition-all duration-200 pointer-events-none origin-left" for="mobile">Mobile Number</label>
+</div>
+</div>
+<!-- Security Section -->
+<div class="flex flex-col gap-stack-sm mt-stack-sm">
+<div class="relative input-floating-label bg-surface-container-highest rounded-t-md border-b-2 border-outline-variant hover:bg-surface-bright focus-within:border-primary transition-colors">
+<input class="w-full bg-transparent border-none text-on-surface font-body-lg pt-6 pb-2 px-4 focus:ring-0 peer" id="password" placeholder=" " required="" type="password"/>
+<label class="absolute left-4 top-4 text-on-surface-variant font-body-md transition-all duration-200 pointer-events-none origin-left" for="password">Password</label>
+<button class="absolute right-4 top-4 text-on-surface-variant hover:text-primary" type="button">
+<span class="material-symbols-outlined">visibility_off</span>
+</button>
+</div>
+<div class="relative input-floating-label bg-surface-container-highest rounded-t-md border-b-2 border-outline-variant hover:bg-surface-bright focus-within:border-primary transition-colors">
+<input class="w-full bg-transparent border-none text-on-surface font-body-lg pt-6 pb-2 px-4 focus:ring-0 peer" id="confirmPassword" placeholder=" " required="" type="password"/>
+<label class="absolute left-4 top-4 text-on-surface-variant font-body-md transition-all duration-200 pointer-events-none origin-left" for="confirmPassword">Confirm Password</label>
+</div>
+</div>
+<!-- Business Details (Dropdown & Optional) -->
+<div class="flex flex-col gap-stack-sm mt-stack-sm">
+<div class="relative bg-surface-container-highest rounded-t-md border-b-2 border-outline-variant hover:bg-surface-bright focus-within:border-primary transition-colors pt-6 pb-2 px-4">
+<label class="absolute left-4 top-2 text-primary font-label-caps text-[10px] uppercase" for="businessType">Business Type</label>
+<select class="w-full bg-transparent border-none text-on-surface font-body-lg p-0 focus:ring-0 appearance-none" id="businessType">
+<option class="bg-surface text-on-surface" value="restaurant">Restaurant</option>
+<option class="bg-surface text-on-surface" value="hotel">Hotel</option>
+<option class="bg-surface text-on-surface" value="wedding_hall">Wedding Hall</option>
+<option class="bg-surface text-on-surface" value="hostel">Hostel</option>
+<option class="bg-surface text-on-surface" value="supermarket">Supermarket</option>
+<option class="bg-surface text-on-surface" value="bakery">Bakery</option>
+<option class="bg-surface text-on-surface" value="individual">Individual</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-5 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+<div class="relative input-floating-label bg-surface-container-highest rounded-t-md border-b-2 border-outline-variant hover:bg-surface-bright focus-within:border-primary transition-colors">
+<input class="w-full bg-transparent border-none text-on-surface font-body-lg pt-6 pb-2 px-4 focus:ring-0 peer" id="license" placeholder=" " type="text"/>
+<label class="absolute left-4 top-4 text-on-surface-variant font-body-md transition-all duration-200 pointer-events-none origin-left" for="license">Food License Number (Optional)</label>
+</div>
+<div class="relative input-floating-label bg-surface-container-highest rounded-t-md border-b-2 border-outline-variant hover:bg-surface-bright focus-within:border-primary transition-colors">
+<input class="w-full bg-transparent border-none text-on-surface font-body-lg pt-6 pb-2 pl-4 pr-12 focus:ring-0 peer" id="address" placeholder=" " type="text"/>
+<label class="absolute left-4 top-4 text-on-surface-variant font-body-md transition-all duration-200 pointer-events-none origin-left" for="address">Business Address</label>
+<button class="absolute right-4 top-4 text-primary bg-primary/10 rounded-full p-1 flex items-center justify-center hover:bg-primary/20 transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">my_location</span>
+</button>
+</div>
+</div>
+<!-- File Uploads -->
+<div class="flex gap-unit w-full mt-stack-sm">
+<label class="flex-1 flex flex-col items-center justify-center p-4 border border-dashed border-outline-variant rounded-xl bg-surface-container-low hover:bg-surface-container hover:border-primary/50 transition-colors cursor-pointer group text-center">
+<span class="material-symbols-outlined text-secondary group-hover:scale-110 transition-transform mb-2">storefront</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant group-hover:text-primary">Upload Logo</span>
+<input accept="image/*" class="hidden" type="file"/>
+</label>
+<label class="flex-1 flex flex-col items-center justify-center p-4 border border-dashed border-outline-variant rounded-xl bg-surface-container-low hover:bg-surface-container hover:border-primary/50 transition-colors cursor-pointer group text-center">
+<span class="material-symbols-outlined text-secondary group-hover:scale-110 transition-transform mb-2">id_card</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant group-hover:text-primary">Gov ID (Opt)</span>
+<input accept="image/*,application/pdf" class="hidden" type="file"/>
+</label>
+</div>
+<!-- Terms -->
+<div class="flex items-start gap-3 mt-stack-sm mb-stack-md">
+<div class="flex items-center h-5 mt-1">
+<input class="w-5 h-5 rounded border-outline-variant bg-surface-container-highest text-primary focus:ring-primary focus:ring-offset-background" id="terms" required="" type="checkbox"/>
+</div>
+<label class="font-body-md text-body-md text-on-surface-variant" for="terms">
+                        I accept the <a class="text-primary hover:underline" href="#">Terms &amp; Conditions</a> and acknowledge the <a class="text-primary hover:underline" href="#">Privacy Policy</a> regarding data usage for AI logistics.
+                    </label>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-stack-sm w-full">
+<button class="w-full py-4 rounded-full bg-primary text-on-primary font-title-md text-title-md shadow-[0_0_15px_rgba(75,226,119,0.2)] hover:shadow-[0_0_25px_rgba(75,226,119,0.4)] hover:bg-primary-fixed transition-all active:scale-[0.98]" type="submit">
+                        Register
+                    </button>
+<button class="w-full py-4 rounded-full bg-transparent border-[1.5px] border-outline-variant text-on-surface font-title-md text-title-md flex items-center justify-center gap-3 hover:bg-surface-container transition-colors active:scale-[0.98]" type="button">
+<img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtTER25uGHKTHYB2gidTpr3sdDHsoUJ327uCchlF21kA8kwDFZCEtp0W934cNZ6Tjxg7S7vEp7uuTd2LfL4jd3Voa--MN9djCapaWdjy6NVkTbEE36Ypx-U-rt4ch9gm9w_hTPE03UL6qNQ-FT6RESduhKwHXKBGJU2Z5ddRkOki4crFzXtX4KyyHebzt2fiOwdX7LHjI-TxtKoQ8x6Vz7Y6XCstPnc7tCJQxVxzhOBredho6tq_0w"/>
+                        Continue with Google
+                    </button>
+</div>
+<!-- Login Link -->
+<div class="text-center mt-stack-md">
+<p class="font-body-md text-on-surface-variant">
+                        Already have an account? <a class="text-secondary font-semibold hover:underline" href="#">Login</a>
+</p>
+</div>
+</form>
+</div>
+</div>
+</body></html>

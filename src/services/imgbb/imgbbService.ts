@@ -1,0 +1,1 @@
+export { uploadImageToImgBB } from '../imageUploadService';

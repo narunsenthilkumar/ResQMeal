@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RescueOS - Approval Success</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed": "#e1e0ff",
+                      "on-tertiary-container": "#2623b8",
+                      "primary-container": "#22c55e",
+                      "on-primary-fixed": "#002109",
+                      "on-background": "#dae2fd",
+                      "surface-container-lowest": "#060e20",
+                      "surface-container": "#171f33",
+                      "secondary": "#ffb690",
+                      "tertiary-fixed-dim": "#c0c1ff",
+                      "surface-container-high": "#222a3d",
+                      "on-surface": "#dae2fd",
+                      "on-primary-fixed-variant": "#005321",
+                      "on-tertiary-fixed": "#07006c",
+                      "on-secondary": "#552100",
+                      "secondary-container": "#ec6a06",
+                      "primary": "#4be277",
+                      "on-error": "#690005",
+                      "outline-variant": "#3d4a3d",
+                      "primary-fixed-dim": "#4ae176",
+                      "primary-fixed": "#6bff8f",
+                      "inverse-primary": "#006e2f",
+                      "on-secondary-fixed-variant": "#783200",
+                      "on-primary-container": "#004b1e",
+                      "inverse-on-surface": "#283044",
+                      "tertiary": "#c1c2ff",
+                      "surface-tint": "#4ae176",
+                      "surface-container-highest": "#2d3449",
+                      "surface": "#0b1326",
+                      "error": "#ffb4ab",
+                      "tertiary-container": "#a1a3ff",
+                      "background": "#0b1326",
+                      "surface-dim": "#0b1326",
+                      "secondary-fixed": "#ffdbca",
+                      "surface-variant": "#2d3449",
+                      "error-container": "#93000a",
+                      "on-surface-variant": "#bccbb9",
+                      "surface-container-low": "#131b2e",
+                      "on-secondary-container": "#4a1c00",
+                      "on-tertiary": "#1000a9",
+                      "on-primary": "#003915",
+                      "outline": "#869585",
+                      "on-secondary-fixed": "#341100",
+                      "on-tertiary-fixed-variant": "#2f2ebe",
+                      "surface-bright": "#31394d",
+                      "inverse-surface": "#dae2fd",
+                      "secondary-fixed-dim": "#ffb690",
+                      "on-error-container": "#ffdad6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-padding-desktop": "32px",
+                      "stack-sm": "8px",
+                      "gutter": "24px",
+                      "unit": "8px",
+                      "stack-md": "16px",
+                      "stack-lg": "32px",
+                      "container-padding-mobile": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ],
+                      "title-md": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "title-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "57px",
+                              {
+                                      "lineHeight": "64px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col items-center justify-center p-4">
+<!-- Main Content Canvas (No Nav Shell for Success Screen) -->
+<main class="w-full max-w-2xl mx-auto flex flex-col items-center justify-center text-center space-y-stack-lg z-10 relative">
+<!-- Animated Success Indicator -->
+<div class="relative w-48 h-48 flex items-center justify-center mb-4">
+<div class="absolute inset-0 bg-primary/20 rounded-full animate-ping"></div>
+<div class="absolute inset-4 bg-primary/40 rounded-full animate-pulse"></div>
+<div class="relative w-32 h-32 bg-primary rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(75,226,119,0.5)]">
+<span class="material-symbols-outlined text-[72px] text-on-primary font-bold" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Typography Headline -->
+<div class="space-y-stack-sm">
+<h1 class="font-display-lg text-display-lg text-primary">Application Approved</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mx-auto">
+                Global Food Bank Initiative has been verified. Their network access is now live across all distribution nodes.
+            </p>
+</div>
+<!-- Status Card (Glassmorphism) -->
+<div class="w-full bg-surface-container/50 backdrop-blur-md border border-outline-variant/30 rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-stack-md">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A macro shot of a sleek, modern server rack indicator light glowing bright emerald green against a deep charcoal metallic surface. The lighting is cinematic, highlighting the technological precision and high-contrast 'Dark Mode' aesthetic of a data center. The mood is efficient and secure." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1kzrhUD3X9U6Gjnd1SeIEkElF8uZoX5BV3ecOpwfDFr9wJIMIrZ6mn3iZyHSH6nP-7oIGOVUaEfbJbjmujYC4RWIJHfAxGTMLfuTe0p5t6YqLnv78Ob_zwofg7sqoh0boyyHHDNM56vgHH1oDEJfnYQMllixahIsgDuT0TGIS3M3lOsy9jrfoUCfdhj1ZbFPp3VXIk6V57DQQjyOKD_1BJjmHqJyjjK5y4Gt2w0TqwV2htoigNWDO"/>
+</div>
+<div class="text-left">
+<h3 class="font-title-md text-title-md text-on-surface">Global Food Bank Initiative</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">ID: NGO-8492-X</p>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-primary/10 border border-primary/30 px-4 py-2 rounded-full">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-wider">Status: Verified</span>
+</div>
+</div>
+<!-- Action Area -->
+<div class="w-full flex flex-col sm:flex-row gap-stack-md justify-center pt-stack-md">
+<button class="flex items-center justify-center gap-2 px-8 py-4 bg-primary text-on-primary rounded-lg font-title-md text-title-md hover:bg-primary-fixed-dim transition-colors shadow-[0_0_20px_rgba(75,226,119,0.2)] active:scale-95 duration-200 w-full sm:w-auto">
+<span class="material-symbols-outlined">send</span>
+                Send Onboarding Email
+            </button>
+<button class="flex items-center justify-center gap-2 px-8 py-4 bg-transparent border-2 border-secondary text-secondary rounded-lg font-title-md text-title-md hover:bg-secondary/10 transition-colors active:scale-95 duration-200 w-full sm:w-auto">
+<span class="material-symbols-outlined">queue</span>
+                Next Application
+            </button>
+</div>
+<button class="mt-8 text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+             Return to Dashboard
+        </button>
+</main>
+<!-- Subtle Background Elements -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-primary/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-20%] right-[-10%] w-[40%] h-[40%] bg-secondary/5 rounded-full blur-[100px]"></div>
+</div>
+</body></html>

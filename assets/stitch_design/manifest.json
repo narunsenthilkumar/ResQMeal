@@ -1,0 +1,251 @@
+[
+  {
+    "id": "093a260ce8b141b2b9ce5f321baf170f",
+    "title": "Review Application",
+    "htmlFile": "01_review_application_093a260c.html",
+    "screenshotFile": "01_review_application_093a260c.png",
+    "width": "780",
+    "height": "4340",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "9cd901c67d3541a191b1ebe383fa055c",
+    "title": "Settings",
+    "htmlFile": "02_settings_9cd901c6.html",
+    "screenshotFile": "02_settings_9cd901c6.png",
+    "width": "780",
+    "height": "2688",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "08c64399a90440e9b2d8b15670b32277",
+    "title": "A futuristic AI technology illustration showing a glowing food item (like an apple or a container) being scanned by a digital lattice or beam. Holographic UI elements, freshness scores, and data points floating around. Material 3, dark mode, vibrant green and orange accents.",
+    "htmlFile": null,
+    "screenshotFile": "03_a_futuristic_ai_technology_ill_08c64399.png",
+    "width": "896",
+    "height": "1200"
+  },
+  {
+    "id": "ed91f2b64af248aaa9aef48e2bdae586",
+    "title": "Volunteer Registration",
+    "htmlFile": "04_volunteer_registration_ed91f2b6.html",
+    "screenshotFile": "04_volunteer_registration_ed91f2b6.png",
+    "width": "780",
+    "height": "4698",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "8c6b93f603e44caf8d09edf28f44f19d",
+    "title": "Volunteer Dashboard",
+    "htmlFile": "05_volunteer_dashboard_8c6b93f6.html",
+    "screenshotFile": "05_volunteer_dashboard_8c6b93f6.png",
+    "width": "780",
+    "height": "2918",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "5c2403228c494a97af0fee7d071b28c4",
+    "title": "Delivery Screen",
+    "htmlFile": "06_delivery_screen_5c240322.html",
+    "screenshotFile": "06_delivery_screen_5c240322.png",
+    "width": "780",
+    "height": "2160",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "f88320659c2648438418f989635a7872",
+    "title": "Admin Login",
+    "htmlFile": "07_admin_login_f8832065.html",
+    "screenshotFile": "07_admin_login_f8832065.png",
+    "width": "780",
+    "height": "1768",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "8dd4aa3ab19f42bcb43cd8771bdc498d",
+    "title": "Pickup Screen",
+    "htmlFile": "08_pickup_screen_8dd4aa3a.html",
+    "screenshotFile": "08_pickup_screen_8dd4aa3a.png",
+    "width": "780",
+    "height": "2406",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "1a204d216e674215ab8c5422991e455f",
+    "title": "Donation History",
+    "htmlFile": "09_donation_history_1a204d21.html",
+    "screenshotFile": "09_donation_history_1a204d21.png",
+    "width": "780",
+    "height": "2110",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "911f6df3fb494f4da9ccc7faa9c5eabf",
+    "title": "Donor Dashboard",
+    "htmlFile": "10_donor_dashboard_911f6df3.html",
+    "screenshotFile": "10_donor_dashboard_911f6df3.png",
+    "width": "780",
+    "height": "1960",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "25ad98bb383c4e95a4811784f3b0905e",
+    "title": "Admin Dashboard",
+    "htmlFile": "11_admin_dashboard_25ad98bb.html",
+    "screenshotFile": "11_admin_dashboard_25ad98bb.png",
+    "width": "780",
+    "height": "4192",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "820f270790d44ea985902bb7c0e29453",
+    "title": "Document Upload",
+    "htmlFile": "12_document_upload_820f2707.html",
+    "screenshotFile": "12_document_upload_820f2707.png",
+    "width": "780",
+    "height": "2340",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "5bee9f69d4e84303a4256434b6ca685f",
+    "title": "Donate Food",
+    "htmlFile": "13_donate_food_5bee9f69.html",
+    "screenshotFile": "13_donate_food_5bee9f69.png",
+    "width": "780",
+    "height": "3376",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "12fb47db02564606ad6de6d0b6ae7f28",
+    "title": "Impact Report Summary",
+    "htmlFile": "14_impact_report_summary_12fb47db.html",
+    "screenshotFile": "14_impact_report_summary_12fb47db.png",
+    "width": "780",
+    "height": "2528",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "811734a3a86649b3801c79a1f6eb6a25",
+    "title": "Donation Tracking",
+    "htmlFile": "15_donation_tracking_811734a3.html",
+    "screenshotFile": "15_donation_tracking_811734a3.png",
+    "width": "780",
+    "height": "3410",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "30c6a5ed97e34fbd8a6e017dfc4d5924",
+    "title": "Achievements",
+    "htmlFile": "16_achievements_30c6a5ed.html",
+    "screenshotFile": "16_achievements_30c6a5ed.png",
+    "width": "780",
+    "height": "3322",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "50aead95bb084c9b879cab04b2f9be1e",
+    "title": "NGO Registration",
+    "htmlFile": "17_ngo_registration_50aead95.html",
+    "screenshotFile": "17_ngo_registration_50aead95.png",
+    "width": "780",
+    "height": "4976",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "91b4a63e0f844b56a921b1be77c1c46b",
+    "title": "Verification Pending",
+    "htmlFile": "18_verification_pending_91b4a63e.html",
+    "screenshotFile": "18_verification_pending_91b4a63e.png",
+    "width": "780",
+    "height": "2160",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "ed22aaca0bdb4ce7b5a0cbe32e10fd6f",
+    "title": "User Profile",
+    "htmlFile": "19_user_profile_ed22aaca.html",
+    "screenshotFile": "19_user_profile_ed22aaca.png",
+    "width": "780",
+    "height": "2838",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "bbb39e1ab4524a73b4b2ba35fe562dfb",
+    "title": "Donor Registration",
+    "htmlFile": "20_donor_registration_bbb39e1a.html",
+    "screenshotFile": "20_donor_registration_bbb39e1a.png",
+    "width": "780",
+    "height": "2692",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "2fbd392089c74b4399268b0ed10f5ead",
+    "title": "A professional enterprise analytics illustration with 3D-style charts, graphs, and a secure shield icon. Clean, modern, high-tech aesthetic. Dark mode, emerald green and burnt orange color palette.",
+    "htmlFile": null,
+    "screenshotFile": "21_a_professional_enterprise_anal_2fbd3920.png",
+    "width": "896",
+    "height": "1200"
+  },
+  {
+    "id": "b6dac4223a3548bdaba740f0d108fcd2",
+    "title": "Verification Intro",
+    "htmlFile": "22_verification_intro_b6dac422.html",
+    "screenshotFile": "22_verification_intro_b6dac422.png",
+    "width": "780",
+    "height": "2816",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "5ccaea9572204ef38d85bb53324d05a2",
+    "title": "A professional, modern flat-style illustration of a diverse group of volunteers happily distributing fresh food boxes to people in need. Material 3 aesthetic, dark mode background, primary colors green and orange, high-end vector art style.",
+    "htmlFile": null,
+    "screenshotFile": "23_a_professional__modern_flat_st_5ccaea95.png",
+    "width": "896",
+    "height": "1200"
+  },
+  {
+    "id": "8b9be214763f41a4ac44e6b216b41344",
+    "title": "Leaderboard",
+    "htmlFile": "24_leaderboard_8b9be214.html",
+    "screenshotFile": "24_leaderboard_8b9be214.png",
+    "width": "780",
+    "height": "4126",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "2007f266aede454a84f59e70e7a7eaf9",
+    "title": "Verification Queue",
+    "htmlFile": "25_verification_queue_2007f266.html",
+    "screenshotFile": "25_verification_queue_2007f266.png",
+    "width": "780",
+    "height": "2214",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "db771aecff39488ebe8e1632a0f23895",
+    "title": "Site Details Form",
+    "htmlFile": "26_site_details_form_db771aec.html",
+    "screenshotFile": "26_site_details_form_db771aec.png",
+    "width": "780",
+    "height": "2682",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "1509dc50e0ea47c49110926e3e34fc26",
+    "title": "NGO Dashboard",
+    "htmlFile": "27_ngo_dashboard_1509dc50.html",
+    "screenshotFile": "27_ngo_dashboard_1509dc50.png",
+    "width": "780",
+    "height": "4066",
+    "deviceType": "MOBILE"
+  },
+  {
+    "id": "58df11253f8a4360a8b0e6af768ef2a0",
+    "title": "Approval Confirmed",
+    "htmlFile": "28_approval_confirmed_58df1125.html",
+    "screenshotFile": "28_approval_confirmed_58df1125.png",
+    "width": "780",
+    "height": "1792",
+    "deviceType": "MOBILE"
+  }
+]

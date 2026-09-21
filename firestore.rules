@@ -1,0 +1,213 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper Functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+    
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.role == 'admin';
+    }
+    
+    function isDonor() {
+      return isSignedIn() && request.auth.token.role == 'donor';
+    }
+    
+    function isNGO() {
+      return isSignedIn() && request.auth.token.role == 'ngo';
+    }
+    
+    function isVolunteer() {
+      return isSignedIn() && request.auth.token.role == 'volunteer';
+    }
+
+    // USERS COLLECTION
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isOwner(userId) && (request.resource.data.role != 'admin' || isAdmin());
+      allow update: if (isOwner(userId) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role'])) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // DONORS COLLECTION
+    match /donors/{donorId} {
+      allow read: if isSignedIn();
+      allow create, update: if isOwner(donorId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // NGOS COLLECTION
+    match /ngos/{ngoId} {
+      allow read: if isSignedIn();
+      allow create, update: if isOwner(ngoId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // VOLUNTEERS COLLECTION
+    match /volunteers/{volunteerId} {
+      allow read: if isSignedIn();
+      allow create, update: if isOwner(volunteerId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // DONATIONS COLLECTION
+    match /donations/{donationId} {
+      allow read: if isSignedIn();
+      allow create: if isDonor() || isAdmin();
+      allow update: if isSignedIn() && (
+        resource.data.donorId == request.auth.uid ||
+        resource.data.assignedNGO == request.auth.uid ||
+        resource.data.assignedVolunteer == request.auth.uid ||
+        isNGO() || isVolunteer() || isAdmin()
+      );
+      allow delete: if (isDonor() && resource.data.donorId == request.auth.uid) || isAdmin();
+    }
+
+    // FOOD ANALYSIS COLLECTION
+    match /foodAnalysis/{analysisId} {
+      allow read, create, update: if isSignedIn();
+      allow delete: if isAdmin();
+    }
+
+    // DELIVERIES COLLECTION
+    match /deliveries/{deliveryId} {
+      allow read: if isSignedIn();
+      allow create: if isVolunteer() || isNGO() || isAdmin();
+      allow update: if isSignedIn() && (
+        resource.data.volunteerId == request.auth.uid ||
+        isVolunteer() || isNGO() || isAdmin()
+      );
+      allow delete: if isAdmin();
+    }
+
+    // ACHIEVEMENTS COLLECTION
+    match /achievements/{achievementId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // LEADERBOARD COLLECTION
+    match /leaderboards/{leaderboardId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // NOTIFICATIONS COLLECTION
+    match /notifications/{notificationId} {
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create, update: if isSignedIn();
+      allow delete: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    // CERTIFICATES COLLECTION
+    match /certificates/{certificateId} {
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create, update: if isAdmin() || isDonor();
+      allow delete: if isAdmin();
+    }
+
+    // REPORTS COLLECTION
+    match /reports/{reportId} {
+      allow read: if isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // RESCUE SCORES COLLECTION
+    match /rescueScores/{userId} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId) || isAdmin();
+    }
+
+    // BADGES COLLECTION
+    match /badges/{userId} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId) || isAdmin();
+    }
+
+    // ALERTS COLLECTION
+    match /alerts/{alertId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn();
+      allow delete: if isAdmin();
+    }
+
+    // ALLOCATIONS COLLECTION
+    match /allocations/{allocationId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn();
+      allow delete: if isAdmin();
+    }
+
+    // QR TOKENS COLLECTION
+    match /qrTokens/{tokenId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn();
+      allow delete: if isAdmin();
+    }
+
+    // HANDOVERS COLLECTION
+    match /handovers/{handoverId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn();
+      allow delete: if isAdmin();
+    }
+
+    // IN-APP MESSAGES COLLECTION
+    match /messages/{messageId} {
+      allow read: if isSignedIn() && (resource.data.recipientId == request.auth.uid || isAdmin());
+      allow create, update: if isSignedIn();
+      allow delete: if isSignedIn() && (resource.data.recipientId == request.auth.uid || isAdmin());
+    }
+
+    // ACTIVE MISSIONS COLLECTION (Live GPS Tracking)
+    match /activeMissions/{missionId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn() && (
+        request.resource.data.volunteerId == request.auth.uid ||
+        (resource != null && resource.data.volunteerId == request.auth.uid) ||
+        isVolunteer() || isNGO() || isAdmin()
+      );
+      allow delete: if isAdmin();
+    }
+
+    // CHATS COLLECTION & MESSAGES SUBCOLLECTION
+    match /chats/{chatId} {
+      allow read, create, update: if isSignedIn() && (
+        resource == null ||
+        resource.data.donorId == request.auth.uid ||
+        resource.data.volunteerId == request.auth.uid ||
+        isAdmin()
+      );
+      allow delete: if isAdmin();
+
+      match /messages/{messageId} {
+        allow read: if isSignedIn() && (
+          get(/databases/$(database)/documents/chats/$(chatId)).data.donorId == request.auth.uid ||
+          get(/databases/$(database)/documents/chats/$(chatId)).data.volunteerId == request.auth.uid ||
+          request.resource.data.senderId == request.auth.uid ||
+          isAdmin()
+        );
+        allow create: if isSignedIn() && request.resource.data.senderId == request.auth.uid;
+        allow update, delete: if isAdmin();
+      }
+    }
+
+    // METRICS AND ANALYTICS COLLECTIONS
+    match /metrics/{metricId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /analytics/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+  }
+}
+

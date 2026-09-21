@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings - FoodLink AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#93000a",
+                    "background": "#0b1326",
+                    "surface-container-high": "#222a3d",
+                    "on-secondary-fixed-variant": "#783200",
+                    "on-primary": "#003915",
+                    "surface-bright": "#31394d",
+                    "on-surface-variant": "#bccbb9",
+                    "secondary-fixed-dim": "#ffb690",
+                    "inverse-primary": "#006e2f",
+                    "on-secondary-fixed": "#341100",
+                    "inverse-surface": "#dae2fd",
+                    "inverse-on-surface": "#283044",
+                    "surface-variant": "#2d3449",
+                    "on-tertiary-fixed": "#07006c",
+                    "on-error-container": "#ffdad6",
+                    "secondary": "#ffb690",
+                    "on-tertiary-container": "#2623b8",
+                    "surface": "#0b1326",
+                    "primary-fixed-dim": "#4ae176",
+                    "on-secondary": "#552100",
+                    "surface-container-low": "#131b2e",
+                    "on-error": "#690005",
+                    "primary": "#4be277",
+                    "error": "#ffb4ab",
+                    "surface-dim": "#0b1326",
+                    "tertiary": "#c1c2ff",
+                    "surface-tint": "#4ae176",
+                    "surface-container-lowest": "#060e20",
+                    "tertiary-fixed-dim": "#c0c1ff",
+                    "on-primary-fixed-variant": "#005321",
+                    "on-primary-fixed": "#002109",
+                    "on-primary-container": "#004b1e",
+                    "surface-container-highest": "#2d3449",
+                    "tertiary-container": "#a1a3ff",
+                    "primary-fixed": "#6bff8f",
+                    "secondary-container": "#ec6a06",
+                    "surface-container": "#171f33",
+                    "on-background": "#dae2fd",
+                    "on-tertiary-fixed-variant": "#2f2ebe",
+                    "on-secondary-container": "#4a1c00",
+                    "tertiary-fixed": "#e1e0ff",
+                    "secondary-fixed": "#ffdbca",
+                    "primary-container": "#22c55e",
+                    "outline": "#869585",
+                    "on-tertiary": "#1000a9",
+                    "on-surface": "#dae2fd",
+                    "outline-variant": "#3d4a3d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "unit": "8px",
+                    "container-padding-mobile": "16px",
+                    "container-padding-desktop": "32px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "stack-lg": "32px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "title-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-caps": ["JetBrains Mono"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .list-item-hover {
+            transition: all 0.2s ease;
+        }
+        
+        .list-item-hover:hover {
+            background-color: var(--tw-colors-surface-bright);
+            transform: translateX(4px);
+        }
+
+        /* Toggle Switch Styles */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #4be277; /* primary */
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #22c55e; /* primary-container */
+        }
+        
+        /* Focus styles for accessibility */
+        *:focus-visible {
+            outline: 2px solid #4be277;
+            outline-offset: 2px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-lg flex flex-col md:flex-row antialiased">
+<!-- Top Navigation (Mobile/Tablet Top Nav) -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant shadow-sm flex items-center justify-between px-container-padding-mobile h-16 w-full md:hidden">
+<div class="flex items-center gap-4">
+<button aria-label="Go back" class="p-2 -ml-2 rounded-full hover:bg-surface-bright transition-colors active:scale-95 text-primary">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight">Settings</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User profile photo" class="object-cover w-full h-full" data-alt="A close up professional headshot of an individual, lit with soft, flattering light against a dark, minimalist tech-oriented background. The color palette leans towards deep navy and charcoal with a subtle warm key light. The mood is confident and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbtmOkMQXTTUfC-nhvXmuSlZodmBYBWPKgveGxwBnLCXZp6-Z3-dvQVqxB3ZpUvgYbqhcKkd7PlEzYovRhqTIMnx4xr7GX7nsRHnlA4bepE_jTngmY76BLbOxyTWG0cDovZytiyc8lFB3-o-Kh6u_H8oTW_i8sm1MQDcrImcCnp2ZKIKshFOPeWZPIu7vBuO_Vj1kD-VOoXh39bXb1eLGLIMptHfDC2Q0f6EPfpX4kmpd6rTbUf4Mq"/>
+</div>
+</header>
+<!-- Side Navigation Drawer (Desktop) -->
+<nav class="hidden md:flex flex-col py-6 gap-stack-md bg-surface-container-low border-r border-outline-variant shadow-xl fixed left-0 top-0 h-full w-80 z-50 rounded-r-xl">
+<!-- Header -->
+<div class="px-6 mb-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-primary-container relative">
+<img alt="Professional rescuer avatar" class="object-cover w-full h-full" data-alt="A professional headshot of a logistics specialist in a sleek, dark tech environment. Soft neon green accents highlight the scene. The lighting is cinematic, creating a sense of expertise and reliability within a modern AI platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBa9iVfa1rdPN-yoa31b6LNiS5RKTBWnt-IGEx_5TpoO6GkYSdwA7b1FmMx5tIBdcD5_nIA4X0M-GtLld7umu21tInlrKOdkn9FvxLEOOtiev_YakENPRO-xj9H9swsMHfnxzH7NOd-ZPxIOPzfxtEsImXZVTTZK76RpvOLJD9ycsnOdyaIMUdGE9Y_bvLnGnpGy21F6TbCXfknLR96PRJRog-bE62V0Jzo2gdoyR46-gZT9GNMbL5a"/>
+</div>
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Alex Rivers</h2>
+<p class="font-body-md text-body-md text-primary">Impact Level: Silver</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">1.2k lbs Rescued</p>
+</div>
+</div>
+<div class="px-4 pb-2 border-b border-outline-variant/30">
+<h1 class="font-headline-lg text-primary px-2 mb-2">FoodLink AI</h1>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 overflow-y-auto mt-4 px-2 space-y-1">
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-bright transition-all duration-300 ease-in-out rounded-full mx-2" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-title-md text-title-md">My Profile</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-bright transition-all duration-300 ease-in-out rounded-full mx-2" href="#">
+<span class="material-symbols-outlined" data-icon="route">route</span>
+<span class="font-title-md text-title-md">Route Optimizer</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-bright transition-all duration-300 ease-in-out rounded-full mx-2" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-title-md text-title-md">Inventory</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 bg-secondary-container text-on-secondary-container font-bold rounded-full mx-2 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings" data-weight="fill">settings</span>
+<span class="font-title-md text-title-md">Settings</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-bright transition-all duration-300 ease-in-out rounded-full mx-2" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="font-title-md text-title-md">Help &amp; Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full pt-20 pb-24 md:pt-12 md:pb-12 px-container-padding-mobile md:px-container-padding-desktop md:ml-80 max-w-4xl mx-auto">
+<!-- Desktop Header (Only visible on MD+) -->
+<div class="hidden md:flex items-center justify-between mb-stack-lg">
+<div class="flex items-center gap-4">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Settings</h1>
+</div>
+</div>
+<div class="space-y-stack-lg">
+<!-- Category: Account -->
+<section class="glass-panel rounded-xl overflow-hidden shadow-lg p-1">
+<div class="px-4 py-3 border-b border-outline-variant/30 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="manage_accounts">manage_accounts</span>
+<h2 class="font-title-md text-title-md text-secondary">Account</h2>
+</div>
+<div class="flex flex-col">
+<button class="flex items-center justify-between px-6 py-4 list-item-hover border-b border-outline-variant/10 last:border-0 group focus:outline-none">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="badge">badge</span>
+<span class="font-body-lg text-body-lg text-on-surface">Edit Profile</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="flex items-center justify-between px-6 py-4 list-item-hover border-b border-outline-variant/10 last:border-0 group focus:outline-none">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="security">security</span>
+<span class="font-body-lg text-body-lg text-on-surface">Security</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="flex items-center justify-between px-6 py-4 list-item-hover border-b border-outline-variant/10 last:border-0 group focus:outline-none">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="apps">apps</span>
+<span class="font-body-lg text-body-lg text-on-surface">Connected Apps</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Category: Preferences -->
+<section class="glass-panel rounded-xl overflow-hidden shadow-lg p-1">
+<div class="px-4 py-3 border-b border-outline-variant/30 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="tune">tune</span>
+<h2 class="font-title-md text-title-md text-secondary">Preferences</h2>
+</div>
+<div class="flex flex-col">
+<!-- Toggle Item -->
+<div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant/10 last:border-0">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="dark_mode">dark_mode</span>
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface">Dark Mode</span>
+<span class="font-body-md text-body-md text-on-surface-variant text-sm">Reduce eye strain</span>
+</div>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-surface border-4 border-surface-variant appearance-none cursor-pointer z-10 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background" id="dark-mode-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer transition-colors duration-300 ease-in-out" for="dark-mode-toggle"></label>
+</div>
+</div>
+<button class="flex items-center justify-between px-6 py-4 list-item-hover border-b border-outline-variant/10 last:border-0 group focus:outline-none">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="language">language</span>
+<div class="flex flex-col text-left">
+<span class="font-body-lg text-body-lg text-on-surface">Language</span>
+<span class="font-body-md text-body-md text-on-surface-variant text-sm">English (US)</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="flex items-center justify-between px-6 py-4 list-item-hover border-b border-outline-variant/10 last:border-0 group focus:outline-none">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="notifications_active">notifications_active</span>
+<span class="font-body-lg text-body-lg text-on-surface">Notifications</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Category: Privacy -->
+<section class="glass-panel rounded-xl overflow-hidden shadow-lg p-1">
+<div class="px-4 py-3 border-b border-outline-variant/30 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="policy">policy</span>
+<h2 class="font-title-md text-title-md text-secondary">Privacy</h2>
+</div>
+<div class="flex flex-col">
+<button class="flex items-center justify-between px-6 py-4 list-item-hover border-b border-outline-variant/10 last:border-0 group focus:outline-none">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="data_usage">data_usage</span>
+<span class="font-body-lg text-body-lg text-on-surface">Data Sharing</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="flex items-center justify-between px-6 py-4 list-item-hover border-b border-outline-variant/10 last:border-0 group focus:outline-none">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="visibility">visibility</span>
+<span class="font-body-lg text-body-lg text-on-surface">Visibility</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="flex items-center justify-between px-6 py-4 list-item-hover border-b border-outline-variant/10 last:border-0 group focus:outline-none">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="gavel">gavel</span>
+<span class="font-body-lg text-body-lg text-on-surface">Terms of Service</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors" data-icon="open_in_new">open_in_new</span>
+</button>
+</div>
+</section>
+<!-- Category: Support -->
+<section class="glass-panel rounded-xl overflow-hidden shadow-lg p-1">
+<div class="px-4 py-3 border-b border-outline-variant/30 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="support_agent">support_agent</span>
+<h2 class="font-title-md text-title-md text-secondary">Support</h2>
+</div>
+<div class="flex flex-col">
+<button class="flex items-center justify-between px-6 py-4 list-item-hover border-b border-outline-variant/10 last:border-0 group focus:outline-none">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="help">help</span>
+<span class="font-body-lg text-body-lg text-on-surface">Help Center</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="flex items-center justify-between px-6 py-4 list-item-hover border-b border-outline-variant/10 last:border-0 group focus:outline-none">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-error group-hover:text-error-container transition-colors" data-icon="report">report</span>
+<span class="font-body-lg text-body-lg text-error">Report a Problem</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="flex items-center justify-between px-6 py-4 list-item-hover border-b border-outline-variant/10 last:border-0 group focus:outline-none">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="info">info</span>
+<span class="font-body-lg text-body-lg text-on-surface">About FoodLink AI</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</section>
+<div class="text-center py-6 opacity-60">
+<p class="font-label-caps text-label-caps text-on-surface-variant">FoodLink AI Version 2.4.1 (Build 8902)</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">© 2024 Logistics Equity Corp.</p>
+</div>
+</div>
+</main>
+<!-- Bottom Nav (Mobile Only) - Settings is a destination, but usually not top level. However, since the JSON provided it as a drawer option and we're acting as a top level settings view, we omit it as per rules "Automatic Suppression: You MUST exclude the navigation shell if the page intent is: Task-Focused: Any sub-page featuring a 'Close' or 'Back' action". The top header has a back button, so we omit bottom nav. -->
+</body></html>

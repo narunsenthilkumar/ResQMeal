@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Donation History - FoodLink AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-tertiary": "#1000a9",
+                "on-primary-fixed-variant": "#005321",
+                "on-background": "#dae2fd",
+                "on-primary-container": "#004b1e",
+                "inverse-surface": "#dae2fd",
+                "primary-fixed-dim": "#4ae176",
+                "error-container": "#93000a",
+                "primary": "#4be277",
+                "on-surface": "#dae2fd",
+                "surface-container-high": "#222a3d",
+                "on-secondary-container": "#4a1c00",
+                "secondary-container": "#ec6a06",
+                "surface-tint": "#4ae176",
+                "on-surface-variant": "#bccbb9",
+                "secondary-fixed": "#ffdbca",
+                "tertiary-fixed-dim": "#c0c1ff",
+                "on-secondary": "#552100",
+                "secondary-fixed-dim": "#ffb690",
+                "surface-container-low": "#131b2e",
+                "surface": "#0b1326",
+                "on-primary-fixed": "#002109",
+                "surface-bright": "#31394d",
+                "inverse-on-surface": "#283044",
+                "surface-container-highest": "#2d3449",
+                "on-tertiary-fixed": "#07006c",
+                "on-secondary-fixed": "#341100",
+                "on-secondary-fixed-variant": "#783200",
+                "surface-container-lowest": "#060e20",
+                "on-error-container": "#ffdad6",
+                "error": "#ffb4ab",
+                "outline": "#869585",
+                "on-primary": "#003915",
+                "secondary": "#ffb690",
+                "inverse-primary": "#006e2f",
+                "on-tertiary-fixed-variant": "#2f2ebe",
+                "surface-dim": "#0b1326",
+                "primary-container": "#22c55e",
+                "outline-variant": "#3d4a3d",
+                "tertiary-container": "#a1a3ff",
+                "tertiary-fixed": "#e1e0ff",
+                "surface-variant": "#2d3449",
+                "on-tertiary-container": "#2623b8",
+                "surface-container": "#171f33",
+                "background": "#0b1326",
+                "tertiary": "#c1c2ff",
+                "on-error": "#690005",
+                "primary-fixed": "#6bff8f"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline-lg": ["Inter"],
+                "body-lg": ["Inter"],
+                "label-caps": ["JetBrains Mono"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #274532;
+            border-radius: 10px;
+        }
+        .lumina-card {
+            background: linear-gradient(145deg, rgba(34, 42, 61, 0.4) 0%, rgba(11, 19, 38, 0.8) 100%);
+            border: 1px solid rgba(134, 149, 133, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-lg min-h-screen flex flex-col">
+<!-- Top AppBar (Shared Logic Implementation) -->
+<header class="sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex items-center p-4 justify-between">
+<button class="text-white flex size-12 shrink-0 items-center hover:bg-surface-container-high rounded-full transition-colors" data-icon="ArrowLeft">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Donation History</h2>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto">
+<!-- Search & Filters -->
+<section class="px-4 py-4 space-y-4">
+<div class="relative">
+<label class="flex flex-col w-full group">
+<div class="flex w-full items-stretch rounded-xl h-12 bg-surface-container-highest border border-outline-variant focus-within:border-primary transition-all shadow-inner">
+<div class="text-on-surface-variant flex items-center justify-center pl-4" data-icon="MagnifyingGlass">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full border-none bg-transparent focus:ring-0 text-on-surface placeholder:text-on-surface-variant px-4 text-base font-normal leading-normal" placeholder="Search by market or NGO..."/>
+</div>
+</label>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-3 overflow-x-auto pb-2 custom-scrollbar">
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary text-on-primary px-6 font-semibold transition-transform active:scale-95 shadow-lg shadow-primary/20">All</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant px-6 hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[20px]">full_hd</span>
+                    Produce
+                </button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant px-6 hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[20px]">bakery_dining</span>
+                    Bakery
+                </button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant px-6 hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[20px]">egg</span>
+                    Dairy
+                </button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant px-6 hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[20px]">restaurant</span>
+                    Prepared
+                </button>
+</div>
+</section>
+<!-- Stats Overview (Atmospheric) -->
+<div class="px-4 mb-6">
+<div class="lumina-card p-4 rounded-2xl flex justify-between items-center relative overflow-hidden">
+<div class="absolute -right-4 -top-4 opacity-10">
+<span class="material-symbols-outlined text-8xl text-primary" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div class="space-y-1">
+<p class="text-label-caps text-on-surface-variant uppercase tracking-widest text-[10px]">Total Impact</p>
+<h3 class="text-3xl font-bold text-primary">1,240 <span class="text-sm font-medium text-on-surface-variant">kg CO2</span></h3>
+</div>
+<div class="text-right">
+<p class="text-label-caps text-on-surface-variant uppercase tracking-widest text-[10px]">Active Rank</p>
+<p class="text-lg font-bold text-secondary">Silver Donor</p>
+</div>
+</div>
+</div>
+<!-- Donation List Header -->
+<div class="px-4 py-2 flex justify-between items-center border-b border-outline-variant/30">
+<h4 class="text-on-surface-variant text-sm font-bold tracking-widest uppercase">Recent History</h4>
+<span class="text-xs text-primary font-medium">Monthly Report</span>
+</div>
+<!-- List Items -->
+<div class="flex flex-col divide-y divide-outline-variant/20">
+<!-- Item 1: Completed Produce -->
+<div class="p-4 flex gap-4 hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div class="flex-1 space-y-1">
+<div class="flex justify-between items-start">
+<span class="text-xs font-medium text-primary bg-primary/10 px-2 py-0.5 rounded-full">Completed</span>
+<span class="text-xs text-on-surface-variant">Oct 24, 14:20</span>
+</div>
+<h3 class="font-bold text-on-surface group-hover:text-primary transition-colors">Whole Foods Market</h3>
+<div class="flex items-center gap-1.5 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">local_shipping</span>
+<span>to City Harvest NGO</span>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="text-sm font-semibold text-on-surface">150 lbs <span class="text-on-surface-variant font-normal">• Organic Produce</span></span>
+<div class="bg-primary text-on-primary text-[11px] font-bold px-2 py-1 rounded-md shadow-sm">+240 pts</div>
+</div>
+</div>
+</div>
+<!-- Item 2: Processing Bakery -->
+<div class="p-4 flex gap-4 hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center shrink-0 border border-secondary/20">
+<span class="material-symbols-outlined text-secondary text-2xl" style="font-variation-settings: 'FILL' 1;">bakery_dining</span>
+</div>
+<div class="flex-1 space-y-1">
+<div class="flex justify-between items-start">
+<span class="text-xs font-medium text-secondary bg-secondary/10 px-2 py-0.5 rounded-full">In Transit</span>
+<span class="text-xs text-on-surface-variant">Oct 24, 09:15</span>
+</div>
+<h3 class="font-bold text-on-surface">Artisan Boulangerie</h3>
+<div class="flex items-center gap-1.5 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>to Bread for Life Shelter</span>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="text-sm font-semibold text-on-surface">42 lbs <span class="text-on-surface-variant font-normal">• Pastries &amp; Loaves</span></span>
+<div class="bg-surface-container-highest text-on-surface-variant text-[11px] font-bold px-2 py-1 rounded-md">~12kg CO2</div>
+</div>
+</div>
+</div>
+<!-- Item 3: Completed Dairy -->
+<div class="p-4 flex gap-4 hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20">
+<span class="material-symbols-outlined text-primary text-2xl">egg</span>
+</div>
+<div class="flex-1 space-y-1">
+<div class="flex justify-between items-start">
+<span class="text-xs font-medium text-primary bg-primary/10 px-2 py-0.5 rounded-full">Completed</span>
+<span class="text-xs text-on-surface-variant">Oct 23, 18:45</span>
+</div>
+<h3 class="font-bold text-on-surface">Daily Fresh Dairy</h3>
+<div class="flex items-center gap-1.5 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">local_shipping</span>
+<span>to Hope Community Center</span>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="text-sm font-semibold text-on-surface">88 lbs <span class="text-on-surface-variant font-normal">• Milk &amp; Yogurt</span></span>
+<div class="bg-primary text-on-primary text-[11px] font-bold px-2 py-1 rounded-md shadow-sm">+120 pts</div>
+</div>
+</div>
+</div>
+<!-- Item 4: Completed Prepared -->
+<div class="p-4 flex gap-4 hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20">
+<span class="material-symbols-outlined text-primary text-2xl">restaurant</span>
+</div>
+<div class="flex-1 space-y-1">
+<div class="flex justify-between items-start">
+<span class="text-xs font-medium text-primary bg-primary/10 px-2 py-0.5 rounded-full">Completed</span>
+<span class="text-xs text-on-surface-variant">Oct 22, 11:30</span>
+</div>
+<h3 class="font-bold text-on-surface">The Grand Plaza Hotel</h3>
+<div class="flex items-center gap-1.5 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">local_shipping</span>
+<span>to Downtown Food Bank</span>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="text-sm font-semibold text-on-surface">215 lbs <span class="text-on-surface-variant font-normal">• Catering Trays</span></span>
+<div class="bg-primary text-on-primary text-[11px] font-bold px-2 py-1 rounded-md shadow-sm">+450 pts</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State Buffer -->
+<div class="h-10"></div>
+</main>
+<!-- Bottom NavBar (Shared Logic Implementation) -->
+<nav class="sticky bottom-0 z-50 bg-[#1c3123] border-t border-[#274532]">
+<div class="flex gap-2 px-4 pb-3 pt-2">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#97c4a7] hover:text-white transition-colors" href="#">
+<div class="flex h-8 items-center justify-center" data-icon="House" data-size="24px" data-weight="regular">
+<svg fill="currentColor" height="24px" viewbox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+<path d="M218.83,103.77l-80-75.48a1.14,1.14,0,0,1-.11-.11,16,16,0,0,0-21.53,0l-.11.11L37.17,103.77A16,16,0,0,0,32,115.55V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V160h32v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V115.55A16,16,0,0,0,218.83,103.77ZM208,208H160V160a16,16,0,0,0-16-16H112a16,16,0,0,0-16,16v48H48V115.55l.11-.1L128,40l79.9,75.43.11.1Z"></path>
+</svg>
+</div>
+<p class="text-xs font-medium leading-normal tracking-[0.015em]">Home</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-white" href="#">
+<div class="text-white flex h-8 items-center justify-center" data-icon="HandHeart" data-size="24px" data-weight="fill">
+<svg fill="currentColor" height="24px" viewbox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+<path d="M230.33,141.06a24.34,24.34,0,0,0-18.61-4.77C230.5,117.33,240,98.48,240,80c0-26.47-21.29-48-47.46-48A47.58,47.58,0,0,0,156,48.75,47.58,47.58,0,0,0,119.46,32C93.29,32,72,53.53,72,80c0,11,3.24,21.69,10.06,33a31.87,31.87,0,0,0-14.75,8.4L44.69,144H16A16,16,0,0,0,0,160v40a16,16,0,0,0,16,16H120a7.93,7.93,0,0,0,1.94-.24l64-16a6.94,6.94,0,0,0,1.19-.4L226,182.82l.44-.2a24.6,24.6,0,0,0,3.93-41.56Zm-10.9,27.15-38,16.18L119,200H56V155.31l22.63-22.62A15.86,15.86,0,0,1,89.94,128H140a12,12,0,0,1,0,24H112a8,8,0,0,0,0,16h32a8.32,8.32,0,0,0,1.79-.2l67-15.41.31-.08a8.6,8.6,0,0,1,6.3,15.9Z"></path>
+</svg>
+</div>
+<p class="text-xs font-medium leading-normal tracking-[0.015em]">Donations</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#97c4a7] hover:text-white transition-colors" href="#">
+<div class="flex h-8 items-center justify-center" data-icon="ChartLineUp" data-size="24px" data-weight="regular">
+<svg fill="currentColor" height="24px" viewbox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+<path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V156.69l50.34-50.35a8,8,0,0,1,11.32,0L128,132.69,180.69,80H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V91.31l-58.34,58.35a8,8,0,0,1-11.32,0L96,123.31l-56,56V200H224A8,8,0,0,1,232,208Z"></path>
+</svg>
+</div>
+<p class="text-xs font-medium leading-normal tracking-[0.015em]">Impact</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#97c4a7] hover:text-white transition-colors" href="#">
+<div class="flex h-8 items-center justify-center" data-icon="User" data-size="24px" data-weight="regular">
+<svg fill="currentColor" height="24px" viewbox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+<path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"></path>
+</svg>
+</div>
+<p class="text-xs font-medium leading-normal tracking-[0.015em]">Profile</p>
+</a>
+</div>
+</nav>
+<script>
+        // Micro-interaction for filter chips
+        const chips = document.querySelectorAll('.flex.h-10.shrink-0');
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => {
+                    c.classList.remove('bg-primary', 'text-on-primary', 'shadow-primary/20');
+                    c.classList.add('bg-surface-container-high', 'text-on-surface-variant', 'border-outline-variant');
+                });
+                chip.classList.add('bg-primary', 'text-on-primary', 'shadow-primary/20');
+                chip.classList.remove('bg-surface-container-high', 'text-on-surface-variant', 'border-outline-variant');
+            });
+        });
+    </script>
+</body></html>

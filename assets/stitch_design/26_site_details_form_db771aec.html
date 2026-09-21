@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NGO Verification - Site Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#2d3449",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "secondary-fixed-dim": "#ffb690",
+                        "on-secondary": "#552100",
+                        "surface-container-high": "#222a3d",
+                        "surface-container": "#171f33",
+                        "outline": "#869585",
+                        "surface-container-lowest": "#060e20",
+                        "primary": "#4be277",
+                        "surface-container-low": "#131b2e",
+                        "on-secondary-fixed": "#341100",
+                        "primary-fixed": "#6bff8f",
+                        "surface-tint": "#4ae176",
+                        "on-tertiary-fixed": "#07006c",
+                        "primary-container": "#22c55e",
+                        "surface": "#0b1326",
+                        "error-container": "#93000a",
+                        "inverse-on-surface": "#283044",
+                        "on-surface": "#dae2fd",
+                        "tertiary-fixed": "#e1e0ff",
+                        "secondary-fixed": "#ffdbca",
+                        "on-primary": "#003915",
+                        "on-tertiary": "#1000a9",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "surface-variant": "#2d3449",
+                        "primary-fixed-dim": "#4ae176",
+                        "on-surface-variant": "#bccbb9",
+                        "on-primary-fixed-variant": "#005321",
+                        "inverse-surface": "#dae2fd",
+                        "on-tertiary-container": "#2623b8",
+                        "outline-variant": "#3d4a3d",
+                        "secondary-container": "#ec6a06",
+                        "on-secondary-container": "#4a1c00",
+                        "on-background": "#dae2fd",
+                        "surface-dim": "#0b1326",
+                        "on-primary-fixed": "#002109",
+                        "tertiary": "#c1c2ff",
+                        "surface-bright": "#31394d",
+                        "on-error": "#690005",
+                        "background": "#0b1326",
+                        "on-secondary-fixed-variant": "#783200",
+                        "on-primary-container": "#004b1e",
+                        "tertiary-container": "#a1a3ff",
+                        "inverse-primary": "#006e2f",
+                        "secondary": "#ffb690",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "stack-md": "16px",
+                        "container-padding-desktop": "32px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "container-padding-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-caps": ["JetBrains Mono"],
+                        "display-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg": ["57px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .lumina-input-group {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        .lumina-input {
+            width: 100%;
+            background-color: transparent;
+            border: none;
+            border-bottom: 2px solid #3d4a3d; /* outline-variant */
+            padding: 12px 0;
+            color: #dae2fd; /* on-surface */
+            transition: all 0.3s ease;
+        }
+        .lumina-input:focus {
+            outline: none;
+            border-bottom-color: #4be277; /* primary */
+            box-shadow: 0 4px 12px -4px rgba(75, 226, 119, 0.2);
+        }
+        .lumina-label {
+            position: absolute;
+            top: 12px;
+            left: 0;
+            color: #bccbb9; /* on-surface-variant */
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        .lumina-input:focus ~ .lumina-label,
+        .lumina-input:not(:placeholder-shown) ~ .lumina-label {
+            top: -20px;
+            font-size: 12px;
+            color: #4be277; /* primary */
+        }
+        .lumina-pulse {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #4be277;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .lumina-input:focus ~ .lumina-pulse {
+            width: 100%;
+        }
+        
+        /* Custom Select Styling */
+        .lumina-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23bccbb9%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right .7em top 50%;
+            background-size: .65em auto;
+        }
+
+        .glass-card {
+            background: rgba(45, 52, 73, 0.4); /* surface-variant/40 */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface-dim dark:bg-surface-dim fixed top-0 w-full z-50 bg-surface-container-low border-b border-outline-variant flat no shadows flex items-center justify-between px-container-padding-mobile h-16">
+<button class="text-primary dark:text-primary hover:bg-surface-variant/50 transition-colors active:scale-95 duration-150 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-primary md:font-headline-lg md:text-headline-lg">NGO Verification</h1>
+<button class="text-on-surface-variant hover:bg-surface-variant/50 transition-colors active:scale-95 duration-150 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">help_outline</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-32 px-container-padding-mobile md:px-container-padding-desktop max-w-4xl mx-auto w-full">
+<!-- Progress Indicator -->
+<div class="mb-stack-lg flex flex-col items-center">
+<div class="text-on-surface-variant font-label-caps text-label-caps mb-2">Step 3 of 4</div>
+<div class="flex gap-2 w-full max-w-md">
+<div class="h-1 flex-1 bg-primary rounded-full"></div>
+<div class="h-1 flex-1 bg-primary rounded-full"></div>
+<div class="h-1 flex-1 bg-primary rounded-full relative overflow-hidden">
+<div class="absolute inset-0 bg-primary-fixed opacity-50 animate-pulse"></div>
+</div>
+<div class="h-1 flex-1 bg-surface-container-highest rounded-full"></div>
+</div>
+<h2 class="mt-6 font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">Site Details</h2>
+<p class="text-on-surface-variant mt-2 text-center">Provide information about your facility's logistics and storage capabilities.</p>
+</div>
+<form class="space-y-stack-lg">
+<!-- Storage Capacity Section -->
+<section class="glass-card rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<h3 class="font-title-md text-title-md text-primary mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">warehouse</span>
+                    Storage Capacity
+                </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="lumina-input-group">
+<input class="lumina-input font-body-lg text-body-lg" id="dryStorage" placeholder=" " type="number"/>
+<label class="lumina-label font-body-md text-body-md" for="dryStorage">Dry Storage (sq ft)</label>
+<div class="lumina-pulse"></div>
+</div>
+<div class="lumina-input-group">
+<input class="lumina-input font-body-lg text-body-lg" id="refStorage" placeholder=" " type="number"/>
+<label class="lumina-label font-body-md text-body-md" for="refStorage">Refrigerated Storage (sq ft)</label>
+<div class="lumina-pulse"></div>
+</div>
+</div>
+</section>
+<!-- Logistics Section -->
+<section class="glass-card rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<h3 class="font-title-md text-title-md text-secondary mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+                    Logistics &amp; Access
+                </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="lumina-input-group">
+<select class="lumina-input lumina-select font-body-lg text-body-lg bg-transparent" id="loadingDock">
+<option disabled="" selected="" value=""></option>
+<option class="bg-surface text-on-surface" value="yes">Yes, accessible for large trucks</option>
+<option class="bg-surface text-on-surface" value="limited">Limited access (vans/small trucks only)</option>
+<option class="bg-surface text-on-surface" value="no">No loading dock</option>
+</select>
+<label class="lumina-label font-body-md text-body-md top-[-20px] text-[12px] text-primary" for="loadingDock">Loading Dock Availability</label>
+<div class="lumina-pulse"></div>
+</div>
+<div class="lumina-input-group">
+<input class="lumina-input font-body-lg text-body-lg" id="forklift" placeholder=" " type="text"/>
+<label class="lumina-label font-body-md text-body-md" for="forklift">Forklift Available? (Yes/No)</label>
+<div class="lumina-pulse"></div>
+</div>
+</div>
+</section>
+<!-- Operating Hours Section -->
+<section class="glass-card rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-tertiary opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<h3 class="font-title-md text-title-md text-tertiary mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">schedule</span>
+                    Receiving Hours
+                </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="lumina-input-group">
+<input class="lumina-input font-body-lg text-body-lg [&amp;::-webkit-calendar-picker-indicator]:filter-[invert(1)]" id="openTime" placeholder=" " type="time"/>
+<label class="lumina-label font-body-md text-body-md top-[-20px] text-[12px] text-primary" for="openTime">Opening Time</label>
+<div class="lumina-pulse"></div>
+</div>
+<div class="lumina-input-group">
+<input class="lumina-input font-body-lg text-body-lg [&amp;::-webkit-calendar-picker-indicator]:filter-[invert(1)]" id="closeTime" placeholder=" " type="time"/>
+<label class="lumina-label font-body-md text-body-md top-[-20px] text-[12px] text-primary" for="closeTime">Closing Time</label>
+<div class="lumina-pulse"></div>
+</div>
+</div>
+</section>
+<!-- Action Area -->
+<div class="mt-stack-lg flex justify-end">
+<button class="bg-primary-container text-on-primary-container font-title-md text-title-md px-8 py-4 rounded-full shadow-[0_0_20px_rgba(34,197,94,0.3)] hover:shadow-[0_0_30px_rgba(34,197,94,0.5)] transition-all duration-300 transform hover:-translate-y-1 active:translate-y-0 flex items-center gap-2" type="button">
+                    Submit for Review
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+</div>
+</form>
+</main>
+<!-- Suppressed Nav Shells as this is a transactional/linear flow -->
+</body></html>

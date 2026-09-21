@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Donate Food | FoodLink AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#005321",
+                        "on-error": "#690005",
+                        "secondary-container": "#ec6a06",
+                        "surface-container-highest": "#2d3449",
+                        "on-background": "#dae2fd",
+                        "on-surface-variant": "#bccbb9",
+                        "primary-container": "#22c55e",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "on-tertiary-container": "#2623b8",
+                        "surface-container-high": "#222a3d",
+                        "surface-bright": "#31394d",
+                        "on-secondary-container": "#4a1c00",
+                        "secondary-fixed-dim": "#ffb690",
+                        "surface-container-lowest": "#060e20",
+                        "error-container": "#93000a",
+                        "surface": "#0b1326",
+                        "on-primary-container": "#004b1e",
+                        "inverse-surface": "#dae2fd",
+                        "surface-dim": "#0b1326",
+                        "inverse-primary": "#006e2f",
+                        "secondary-fixed": "#ffdbca",
+                        "primary-fixed-dim": "#4ae176",
+                        "outline": "#869585",
+                        "on-error-container": "#ffdad6",
+                        "on-primary": "#003915",
+                        "primary": "#4be277",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "background": "#0b1326",
+                        "surface-tint": "#4ae176",
+                        "on-surface": "#dae2fd",
+                        "on-tertiary-fixed": "#07006c",
+                        "on-secondary-fixed": "#341100",
+                        "tertiary": "#c1c2ff",
+                        "on-secondary-fixed-variant": "#783200",
+                        "surface-container-low": "#131b2e",
+                        "primary-fixed": "#6bff8f",
+                        "on-secondary": "#552100",
+                        "outline-variant": "#3d4a3d",
+                        "secondary": "#ffb690",
+                        "tertiary-fixed": "#e1e0ff",
+                        "inverse-on-surface": "#283044",
+                        "tertiary-container": "#a1a3ff",
+                        "on-primary-fixed": "#002109",
+                        "surface-container": "#171f33",
+                        "on-tertiary": "#1000a9",
+                        "surface-variant": "#2d3449",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b1326;
+            color: #dae2fd;
+        }
+        .premium-card {
+            background: linear-gradient(145deg, #171f33 0%, #131b2e 100%);
+            border: 1px solid #3d4a3d;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+        .ai-glow {
+            box-shadow: 0 0 15px rgba(74, 225, 118, 0.2);
+            transition: all 0.3s ease;
+        }
+        .ai-glow:hover {
+            box-shadow: 0 0 25px rgba(74, 225, 118, 0.4);
+            transform: translateY(-1px);
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4be277 !important;
+            box-shadow: 0 0 0 2px rgba(74, 225, 118, 0.2);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- Header Section -->
+<header class="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-outline-variant px-container-padding-mobile py-4 flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex-1">
+<h1 class="text-title-md font-bold text-on-surface">Donate Food</h1>
+<p class="text-xs text-on-surface-variant font-label-caps">POWERED BY FOODLINK AI</p>
+</div>
+<div class="size-10 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+</div>
+</header>
+<main class="max-w-2xl mx-auto p-container-padding-mobile pb-32 space-y-6">
+<!-- Media Upload Section -->
+<section class="space-y-3">
+<h2 class="text-title-md font-semibold px-1">Food Appearance</h2>
+<div class="grid grid-cols-3 gap-3">
+<div class="aspect-square rounded-xl bg-surface-container-high border-2 border-dashed border-outline-variant flex flex-col items-center justify-center cursor-pointer hover:bg-surface-container-highest transition-all group">
+<span class="material-symbols-outlined text-primary mb-1">add_a_photo</span>
+<span class="text-[10px] text-on-surface-variant font-medium">Add Photo</span>
+</div>
+<div class="aspect-square rounded-xl bg-surface-container overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A close-up, appetizing photo of a fresh homemade pasta dish with bright red tomato sauce and green basil leaves, set against a dark, moody background with dramatic side lighting. The style is premium food photography, emphasizing textures and vibrant colors that align with a high-end AI donation platform's dark-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuk95AOLTStMl7rRQ-WLyPgFTCVZkRF76iaB0FObJt9T0Tc4WaJQ7Pwi1MGmcz0R5HegIoGZaxnPCzC0tUDE96T0rLZTXe1YJbTN_Iu_-rZJTBF4EcZGsLxqPLdHffUXmFl2mM61hxjOKTx59jbSxOiWbygZkjymu9cgV8MQ4X6ow4UcHATSiO1ijVtqNxw6fVvGQCan9Poz98_z2XFR3aUkpqAz2VPEySeTPvaN4sHWU-r3bYAwp-"/>
+<button class="absolute top-1 right-1 bg-background/60 rounded-full p-1"><span class="material-symbols-outlined text-sm">close</span></button>
+</div>
+<div class="aspect-square rounded-xl bg-surface-container overflow-hidden relative opacity-50">
+<img class="w-full h-full object-cover" data-alt="Warm, golden brown freshly baked dinner rolls arranged in a rustic wooden basket. The lighting is warm and inviting, highlighting the soft texture and buttery glaze on the crust. The scene is shot from a top-down perspective, fitting a professional and clean mobile interface for a food sharing application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAY9mI4Akmy_ktDHN5c48rEtIjDZNKMY_tQtjoHGpwJ0_-h4x6j3laXRPz_qYZEWe4saR28O2k73D8Bl8JprsFb4c8hpo7D9udjPR2vAj309e48GA3jDtfdZwer7qdxAFzq2m63RzKKCb0DE1uueSPMNg5k5sfla2-Rw29KWWH7-I8wU0Y84Ks-Ifm2JNtG-MPgMDLD_ma1m7zqRBHk0U63TMb36-5IhoPNUnsR0R4a1iFhcURr9rxX"/>
+</div>
+</div>
+<!-- AI Feature Button -->
+<button class="w-full py-4 premium-card rounded-xl flex items-center justify-center gap-3 ai-glow text-primary font-semibold border-primary/30">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span>AI Analyze Food Quality &amp; Nutrition</span>
+</button>
+</section>
+<!-- Form Details -->
+<div class="premium-card rounded-2xl p-6 space-y-6">
+<div class="space-y-4">
+<h2 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">fastfood</span>
+                    Food Details
+                </h2>
+<div class="grid grid-cols-1 gap-4">
+<!-- Food Name -->
+<div class="flex flex-col gap-1.5">
+<label class="text-body-md font-medium text-on-surface-variant">Food Name</label>
+<input class="bg-surface-container-low border border-outline-variant rounded-lg p-3 text-on-surface placeholder:text-outline" placeholder="e.g. Grandma's Special Lasagna" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Category -->
+<div class="flex flex-col gap-1.5">
+<label class="text-body-md font-medium text-on-surface-variant">Category</label>
+<select class="bg-surface-container-low border border-outline-variant rounded-lg p-3 text-on-surface appearance-none">
+<option>Cooked Meal</option>
+<option>Groceries</option>
+<option>Bakery</option>
+<option>Produce</option>
+</select>
+</div>
+<!-- Veg/Non-Veg Toggle -->
+<div class="flex flex-col gap-1.5">
+<label class="text-body-md font-medium text-on-surface-variant">Type</label>
+<div class="flex bg-surface-container-low border border-outline-variant rounded-lg p-1">
+<button class="flex-1 py-2 rounded-md bg-primary/20 text-primary font-medium text-sm transition-all" id="veg-btn">Veg</button>
+<button class="flex-1 py-2 rounded-md text-on-surface-variant font-medium text-sm transition-all" id="nonveg-btn">Non-Veg</button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Quantity -->
+<div class="flex flex-col gap-1.5">
+<label class="text-body-md font-medium text-on-surface-variant">Quantity (Servings)</label>
+<div class="flex items-center bg-surface-container-low border border-outline-variant rounded-lg">
+<button class="px-4 py-2 text-primary"><span class="material-symbols-outlined">remove</span></button>
+<input class="w-full bg-transparent border-none text-center p-2 focus:ring-0" type="number" value="4"/>
+<button class="px-4 py-2 text-primary"><span class="material-symbols-outlined">add</span></button>
+</div>
+</div>
+<!-- Cooking Time -->
+<div class="flex flex-col gap-1.5">
+<label class="text-body-md font-medium text-on-surface-variant">Cooked At</label>
+<input class="bg-surface-container-low border border-outline-variant rounded-lg p-3 text-on-surface" type="time"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Expiry -->
+<div class="flex flex-col gap-1.5">
+<label class="text-body-md font-medium text-on-surface-variant text-error">Best Before</label>
+<input class="bg-surface-container-low border border-outline-variant rounded-lg p-3 text-on-surface" type="datetime-local"/>
+</div>
+<!-- Pickup Time -->
+<div class="flex flex-col gap-1.5">
+<label class="text-body-md font-medium text-on-surface-variant">Preferred Pickup</label>
+<input class="bg-surface-container-low border border-outline-variant rounded-lg p-3 text-on-surface" type="datetime-local"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Description -->
+<div class="flex flex-col gap-1.5">
+<label class="text-body-md font-medium text-on-surface-variant">Description &amp; Ingredients</label>
+<textarea class="bg-surface-container-low border border-outline-variant rounded-lg p-3 text-on-surface placeholder:text-outline resize-none" placeholder="Mention ingredients, allergens, or packaging details..." rows="3"></textarea>
+</div>
+</div>
+<!-- Location Section -->
+<div class="premium-card rounded-2xl p-6 space-y-4">
+<h2 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">location_on</span>
+                Pickup Location
+            </h2>
+<div class="relative h-48 w-full rounded-xl overflow-hidden border border-outline-variant">
+<div class="absolute inset-0 bg-surface-container-highest flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A clean and minimal digital map interface showing a suburban neighborhood with clear road outlines and building footprints. A bright green pin marks a specific location, indicating a pickup point for a food delivery service. The color scheme is dark-themed with neon green accents, matching a modern app interface." data-location="New York City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwP4wuaa2yAaonpoIQ4zk1H4idafjG7opxXT-T_wCUAH5AwkUHkzWhQzCblozssHNxCkqqzPeOy9eESoqQ5Cez16m6vV17SyEVuxyu4LRl880KYd8ne-L9DenlKb3V__Z6w0YyqzP2d2eQ3OqEMSBuWspnwHKFTL9gBkdlf48rJ5LRsljL17hINU88jjMgzUpYwXCo1B3V990rs3BCEP9JJgKQpFKa7vS-G7uRwwGNAK-k5UHpvmqb"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4 bg-primary text-on-primary px-3 py-1.5 rounded-full text-xs font-bold shadow-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">my_location</span>
+                        Set Current Location
+                     </div>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-body-md font-medium text-on-surface-variant">Full Address</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-3 pr-12 text-on-surface" placeholder="House/Flat No., Street, Landmark" type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+</div>
+</div>
+</div>
+<!-- Terms & Safety -->
+<div class="flex items-start gap-3 p-4 bg-surface-container-low rounded-xl border border-outline-variant/30">
+<input class="mt-1 rounded border-outline-variant bg-surface text-primary focus:ring-primary" id="terms" type="checkbox"/>
+<label class="text-xs text-on-surface-variant leading-relaxed" for="terms">
+                I certify that the food is fresh, prepared hygienically, and safe for consumption. I understand my donation will be handled by FoodLink verified volunteers.
+            </label>
+</div>
+<!-- Submit Button -->
+<button class="w-full bg-primary hover:bg-primary-fixed-dim text-on-primary font-bold py-5 rounded-2xl text-lg shadow-xl shadow-primary/20 transition-all flex items-center justify-center gap-2 active:scale-[0.98]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+            Complete Donation
+        </button>
+</main>
+<!-- Bottom Navigation (Shared Component Integration) -->
+<footer class="fixed bottom-0 left-0 w-full z-50">
+<div class="flex gap-2 border-t border-[#274532] bg-[#1c3123] px-4 pb-3 pt-2">
+<a class="just flex flex-1 flex-col items-center justify-end gap-1 text-[#97c4a7]" href="#">
+<div class="text-[#97c4a7] flex h-8 items-center justify-center" data-icon="House" data-size="24px" data-weight="regular">
+<span class="material-symbols-outlined">house</span>
+</div>
+<p class="text-[#97c4a7] text-xs font-medium leading-normal tracking-[0.015em]">Home</p>
+</a>
+<a class="just flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-white" href="#">
+<div class="text-white flex h-8 items-center justify-center" data-icon="PlusCircle" data-size="24px" data-weight="fill">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+</div>
+<p class="text-white text-xs font-medium leading-normal tracking-[0.015em]">Donate</p>
+</a>
+<a class="just flex flex-1 flex-col items-center justify-end gap-1 text-[#97c4a7]" href="#">
+<div class="text-[#97c4a7] flex h-8 items-center justify-center" data-icon="ArrowsInCardinal" data-size="24px" data-weight="regular">
+<span class="material-symbols-outlined">swap_calls</span>
+</div>
+<p class="text-[#97c4a7] text-xs font-medium leading-normal tracking-[0.015em]">Orders</p>
+</a>
+<a class="just flex flex-1 flex-col items-center justify-end gap-1 text-[#97c4a7]" href="#">
+<div class="text-[#97c4a7] flex h-8 items-center justify-center" data-icon="User" data-size="24px" data-weight="regular">
+<span class="material-symbols-outlined">person</span>
+</div>
+<p class="text-[#97c4a7] text-xs font-medium leading-normal tracking-[0.015em]">Profile</p>
+</a>
+</div>
+</footer>
+<script>
+        // Toggle Logic for Veg/Non-Veg
+        const vegBtn = document.getElementById('veg-btn');
+        const nonVegBtn = document.getElementById('nonveg-btn');
+
+        vegBtn.addEventListener('click', () => {
+            vegBtn.classList.add('bg-primary/20', 'text-primary');
+            nonVegBtn.classList.remove('bg-primary/20', 'text-primary');
+            nonVegBtn.classList.add('text-on-surface-variant');
+        });
+
+        nonVegBtn.addEventListener('click', () => {
+            nonVegBtn.classList.add('bg-primary/20', 'text-primary');
+            vegBtn.classList.remove('bg-primary/20', 'text-primary');
+            vegBtn.classList.add('text-on-surface-variant');
+        });
+
+        // Simple animation for AI button interaction
+        const aiBtn = document.querySelector('.ai-glow');
+        aiBtn.addEventListener('click', () => {
+            const originalContent = aiBtn.innerHTML;
+            aiBtn.innerHTML = `<span class="material-symbols-outlined animate-spin">refresh</span> Analyzing...`;
+            aiBtn.style.opacity = '0.8';
+            
+            setTimeout(() => {
+                aiBtn.innerHTML = `<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span> Analysis Complete`;
+                aiBtn.classList.remove('text-primary');
+                aiBtn.classList.add('text-green-400');
+                
+                setTimeout(() => {
+                    aiBtn.innerHTML = originalContent;
+                    aiBtn.classList.remove('text-green-400');
+                    aiBtn.classList.add('text-primary');
+                    aiBtn.style.opacity = '1';
+                }, 2000);
+            }, 1500);
+        });
+    </script>
+</body></html>

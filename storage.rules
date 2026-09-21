@@ -1,0 +1,54 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/.*') ||
+             request.resource.contentType.matches('application/pdf');
+    }
+
+    function isSmallFile() {
+      return request.resource.size < 10 * 1024 * 1024; // 10MB limit
+    }
+
+    // PROFILE IMAGES
+    match /profile-images/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && (request.auth.uid == userId || request.auth.token.role == 'admin') && isImage() && isSmallFile();
+    }
+
+    // FOOD IMAGES
+    match /food-images/{donationId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isImage() && isSmallFile();
+    }
+
+    // NGO CERTIFICATES
+    match /ngo-certificates/{ngoId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isImage() && isSmallFile();
+    }
+
+    // BUSINESS LICENSES
+    match /business-licenses/{donorId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isImage() && isSmallFile();
+    }
+
+    // DELIVERY PROOF
+    match /delivery-proof/{deliveryId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isImage() && isSmallFile();
+    }
+
+    // CERTIFICATES
+    match /certificates/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isImage() && isSmallFile();
+    }
+  }
+}

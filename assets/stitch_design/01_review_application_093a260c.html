@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NGO Application Detail Review</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#e1e0ff",
+                        "on-tertiary-container": "#2623b8",
+                        "primary-container": "#22c55e",
+                        "on-primary-fixed": "#002109",
+                        "on-background": "#dae2fd",
+                        "surface-container-lowest": "#060e20",
+                        "surface-container": "#171f33",
+                        "secondary": "#ffb690",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "surface-container-high": "#222a3d",
+                        "on-surface": "#dae2fd",
+                        "on-primary-fixed-variant": "#005321",
+                        "on-tertiary-fixed": "#07006c",
+                        "on-secondary": "#552100",
+                        "secondary-container": "#ec6a06",
+                        "primary": "#4be277",
+                        "on-error": "#690005",
+                        "outline-variant": "#3d4a3d",
+                        "primary-fixed-dim": "#4ae176",
+                        "primary-fixed": "#6bff8f",
+                        "inverse-primary": "#006e2f",
+                        "on-secondary-fixed-variant": "#783200",
+                        "on-primary-container": "#004b1e",
+                        "inverse-on-surface": "#283044",
+                        "tertiary": "#c1c2ff",
+                        "surface-tint": "#4ae176",
+                        "surface-container-highest": "#2d3449",
+                        "surface": "#0b1326",
+                        "error": "#ffb4ab",
+                        "tertiary-container": "#a1a3ff",
+                        "background": "#0b1326",
+                        "surface-dim": "#0b1326",
+                        "secondary-fixed": "#ffdbca",
+                        "surface-variant": "#2d3449",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#bccbb9",
+                        "surface-container-low": "#131b2e",
+                        "on-secondary-container": "#4a1c00",
+                        "on-tertiary": "#1000a9",
+                        "on-primary": "#003915",
+                        "outline": "#869585",
+                        "on-secondary-fixed": "#341100",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "surface-bright": "#31394d",
+                        "inverse-surface": "#dae2fd",
+                        "secondary-fixed-dim": "#ffb690",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding-desktop": "32px",
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "container-padding-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["JetBrains Mono"],
+                        "title-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "display-lg": ["57px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .ai-gradient-border {
+            position: relative;
+        }
+        .ai-gradient-border::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1.5px;
+            background: linear-gradient(45deg, #4be277, #c1c2ff);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        .glass-panel {
+            background: rgba(19, 27, 46, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col font-body-md pt-16 pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-dim dark:bg-surface-dim flex justify-between items-center px-container-padding-mobile h-16 bg-surface-container dark:bg-surface-container flat no shadows">
+<button class="text-primary dark:text-primary-fixed cursor-pointer active:scale-95 duration-200 hover:bg-surface-variant/50 transition-colors p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">arrow_back</span>
+</button>
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary">
+            RescueOS
+        </div>
+<button class="text-primary dark:text-primary-fixed cursor-pointer active:scale-95 duration-200 hover:bg-surface-variant/50 transition-colors p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">more_vert</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow flex flex-col md:flex-row md:max-w-7xl md:mx-auto w-full gap-gutter p-container-padding-mobile md:p-container-padding-desktop">
+<!-- Left Column: Primary Information -->
+<div class="flex-1 flex flex-col gap-stack-lg">
+<!-- Header Section -->
+<div class="flex flex-col gap-stack-sm">
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-label-caps bg-surface-variant text-on-surface-variant px-2 py-1 rounded-full uppercase">Application #NGO-8892</span>
+<span class="font-label-caps text-label-caps bg-secondary-container/20 text-secondary-container px-2 py-1 rounded-full uppercase">Pending Review</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg">Second Harvest Community Food Bank</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Submitted on Oct 24, 2023 by Jane Doe (Executive Director)</p>
+</div>
+<!-- Organization Details Card -->
+<div class="bg-surface-container rounded-xl p-6 border border-outline-variant/30 flex flex-col gap-stack-md">
+<h2 class="font-title-md text-title-md border-b border-outline-variant/30 pb-2">Organization Details</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Tax ID / EIN</p>
+<p class="font-body-md text-body-md">94-1234567</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">501(c)(3) Status</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+<p class="font-body-md text-body-md">Active (Verified via IRS API)</p>
+</div>
+</div>
+<div class="md:col-span-2">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Primary Address</p>
+<p class="font-body-md text-body-md">123 Charity Lane, Suite 400<br/>San Francisco, CA 94103</p>
+</div>
+</div>
+</div>
+<!-- Capacity & Logistics Card -->
+<div class="bg-surface-container rounded-xl p-6 border border-outline-variant/30 flex flex-col gap-stack-md">
+<h2 class="font-title-md text-title-md border-b border-outline-variant/30 pb-2">Logistics &amp; Storage Capacity</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-stack-md">
+<div class="bg-surface-container-high rounded-lg p-4 flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-primary mb-2 text-3xl" style="font-variation-settings: 'FILL' 1;">warehouse</span>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Dry Storage</p>
+<p class="font-title-md text-title-md">5,000 sq ft</p>
+</div>
+<div class="bg-surface-container-high rounded-lg p-4 flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-secondary mb-2 text-3xl" style="font-variation-settings: 'FILL' 1;">kitchen</span>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Refrigeration</p>
+<p class="font-title-md text-title-md">1,200 sq ft</p>
+</div>
+<div class="bg-surface-container-high rounded-lg p-4 flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-tertiary mb-2 text-3xl" style="font-variation-settings: 'FILL' 1;">ac_unit</span>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Freezer</p>
+<p class="font-title-md text-title-md">800 sq ft</p>
+</div>
+<div class="bg-surface-container-high rounded-lg p-4 flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-primary-fixed mb-2 text-3xl" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Vehicles</p>
+<p class="font-title-md text-title-md">3 Vans</p>
+</div>
+</div>
+</div>
+<!-- Uploaded Documents -->
+<div class="bg-surface-container rounded-xl p-6 border border-outline-variant/30 flex flex-col gap-stack-md">
+<h2 class="font-title-md text-title-md border-b border-outline-variant/30 pb-2">Documents &amp; Permits</h2>
+<ul class="flex flex-col gap-2">
+<li class="flex items-center justify-between p-3 bg-surface-container-low hover:bg-surface-variant/50 transition-colors rounded-lg border border-outline-variant/20 cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">description</span>
+<div>
+<p class="font-body-md text-body-md">IRS_Determination_Letter.pdf</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant text-[10px]">1.2 MB • Uploaded Oct 24</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</li>
+<li class="flex items-center justify-between p-3 bg-surface-container-low hover:bg-surface-variant/50 transition-colors rounded-lg border border-outline-variant/20 cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">description</span>
+<div>
+<p class="font-body-md text-body-md">State_Health_Permit_2024.pdf</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant text-[10px]">3.4 MB • Uploaded Oct 24</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">error</span>
+</li>
+<li class="flex items-center justify-between p-3 bg-surface-container-low hover:bg-surface-variant/50 transition-colors rounded-lg border border-outline-variant/20 cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">description</span>
+<div>
+<p class="font-body-md text-body-md">Liability_Insurance_COI.pdf</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant text-[10px]">0.8 MB • Uploaded Oct 24</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Right Column: AI Audit & Actions -->
+<div class="w-full md:w-[360px] flex flex-col gap-stack-lg">
+<!-- AI Audit Panel -->
+<div class="glass-panel ai-gradient-border rounded-xl p-6 flex flex-col gap-stack-md">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-tertiary-fixed-dim animate-pulse">memory</span>
+<h2 class="font-title-md text-title-md text-tertiary-fixed-dim">RescueOS AI Audit</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Automated scan completed across 4 databases. <span class="text-error font-semibold">1 discrepancy found.</span></p>
+<div class="bg-error-container/20 border border-error/30 rounded-lg p-4 flex gap-3 mt-2">
+<span class="material-symbols-outlined text-error mt-0.5">warning</span>
+<div>
+<p class="font-title-md text-title-md text-error-container mb-1">Health Permit Expiration</p>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">The uploaded document "State_Health_Permit_2024.pdf" appears to expire in less than 30 days (Nov 20, 2023). Clarification needed on renewal status.</p>
+</div>
+</div>
+<div class="bg-primary-container/10 border border-primary/20 rounded-lg p-4 flex gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5" style="font-variation-settings: 'FILL' 1;">verified</span>
+<div>
+<p class="font-title-md text-title-md text-primary-fixed mb-1">Capacity Verification</p>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Stated storage capacity aligns with historical satellite imagery of the facility address.</p>
+</div>
+</div>
+</div>
+<!-- Actions Panel -->
+<div class="bg-surface-container rounded-xl p-6 border border-outline-variant/30 flex flex-col gap-stack-md sticky top-[100px]">
+<h2 class="font-title-md text-title-md border-b border-outline-variant/30 pb-2">Review Actions</h2>
+<div class="flex flex-col gap-3 mt-2">
+<button class="bg-primary text-on-primary font-title-md text-title-md py-3 px-4 rounded-lg flex items-center justify-center gap-2 hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check</span>
+                        Approve NGO
+                    </button>
+<button class="bg-secondary-container text-on-secondary-container font-title-md text-title-md py-3 px-4 rounded-lg flex items-center justify-center gap-2 hover:bg-secondary transition-colors">
+<span class="material-symbols-outlined">contact_support</span>
+                        Request Info
+                    </button>
+<button class="bg-transparent border border-error text-error font-title-md text-title-md py-3 px-4 rounded-lg flex items-center justify-center gap-2 hover:bg-error/10 transition-colors mt-2">
+<span class="material-symbols-outlined">block</span>
+                        Reject Application
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Hidden on desktop as per rules, using simple placeholder structure based on JSON) -->
+<!-- Assuming Verify is active as it's an application review -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container-low dark:bg-surface-container-low shadow-md flex justify-around items-center h-20 pb-2 md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all tap-highlight-transparent active:scale-90" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-label-caps mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 tap-highlight-transparent active:scale-90 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-caps text-label-caps mt-1">Verify</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all tap-highlight-transparent active:scale-90" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-caps text-label-caps mt-1">Users</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all tap-highlight-transparent active:scale-90" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-caps text-label-caps mt-1">Reports</span>
+</a>
+</nav>
+</body></html>

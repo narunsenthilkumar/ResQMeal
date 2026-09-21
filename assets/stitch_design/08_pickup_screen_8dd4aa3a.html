@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pickup Task - FoodLink AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#07006c",
+                        "on-tertiary": "#1000a9",
+                        "secondary-fixed-dim": "#ffb690",
+                        "on-surface-variant": "#bccbb9",
+                        "inverse-surface": "#dae2fd",
+                        "surface-container-high": "#222a3d",
+                        "primary": "#4be277",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "inverse-primary": "#006e2f",
+                        "error": "#ffb4ab",
+                        "surface-bright": "#31394d",
+                        "tertiary-container": "#a1a3ff",
+                        "on-primary-fixed": "#002109",
+                        "surface-container-lowest": "#060e20",
+                        "surface-container": "#171f33",
+                        "on-primary": "#003915",
+                        "inverse-on-surface": "#283044",
+                        "outline-variant": "#3d4a3d",
+                        "on-secondary-container": "#4a1c00",
+                        "surface-variant": "#2d3449",
+                        "on-primary-container": "#004b1e",
+                        "secondary-container": "#ec6a06",
+                        "outline": "#869585",
+                        "surface-container-highest": "#2d3449",
+                        "on-background": "#dae2fd",
+                        "secondary-fixed": "#ffdbca",
+                        "primary-fixed": "#6bff8f",
+                        "error-container": "#93000a",
+                        "primary-container": "#22c55e",
+                        "on-surface": "#dae2fd",
+                        "surface-tint": "#4ae176",
+                        "surface-container-low": "#131b2e",
+                        "surface": "#0b1326",
+                        "on-primary-fixed-variant": "#005321",
+                        "on-secondary-fixed": "#341100",
+                        "on-error-container": "#ffdad6",
+                        "background": "#0b1326",
+                        "on-secondary-fixed-variant": "#783200",
+                        "primary-fixed-dim": "#4ae176",
+                        "tertiary-fixed": "#e1e0ff",
+                        "on-error": "#690005",
+                        "surface-dim": "#0b1326",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "tertiary": "#c1c2ff",
+                        "secondary": "#ffb690",
+                        "on-secondary": "#552100",
+                        "on-tertiary-container": "#2623b8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "container-padding-mobile": "16px",
+                        "gutter": "24px",
+                        "stack-lg": "32px",
+                        "container-padding-desktop": "32px",
+                        "unit": "8px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["JetBrains Mono"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg": ["57px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .ai-border {
+            position: relative;
+        }
+        .ai-border::before {
+            content: '';
+            position: absolute;
+            top: -1px; left: -1px; right: -1px; bottom: -1px;
+            background: linear-gradient(45deg, theme('colors.primary'), theme('colors.tertiary-container'));
+            z-index: -1;
+            border-radius: inherit;
+            opacity: 0.5;
+            animation: pulse-border 2s infinite alternate;
+        }
+        @keyframes pulse-border {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.8; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-safe">
+<!-- Top App Bar (Custom for this Task Screen) -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant shadow-sm flex items-center justify-between px-container-padding-mobile h-16 w-full text-primary">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-surface-bright transition-colors active:scale-95 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile tracking-tight flex-1 text-center">Pickup Task #8492</h1>
+<div class="w-10"></div> <!-- Spacer for center alignment -->
+</header>
+<main class="pt-20 px-container-padding-mobile pb-32 flex flex-col gap-stack-lg max-w-2xl mx-auto">
+<!-- Map View Area -->
+<div class="relative w-full h-64 rounded-xl overflow-hidden glass-panel ai-border flex-shrink-0">
+<img class="w-full h-full object-cover opacity-80" data-alt="A highly detailed overhead map view of an urban area in dark mode. The map shows glowing neon green routes connecting a starting point to a destination. The style is futuristic, high-tech logistics, with deep charcoal backgrounds and vibrant emerald green and burnt orange accents. Soft blurs indicate depth." data-location="San Francisco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKK5EGjAIAiVWhkbE9qIVZiPi99cP0PYUJXDVFZPUITvOb54iaZkDJBscHTARCFMO50-nu0K-oAZJhWRhBbAW_5eAiQpv_01lyyx2d86KS_VHdK4JVHhNNy7jel8DVQ5RCXicCzs1LsGxpR-QSnconk5q8NpRP8RyriRfJkCqu98j9kywF2xyspfJ24ZpIyOm4rwBaoSJoqjFEjRnqGZoYugqlfASu0rFbutIvd5zEU8ubrEdkMjA_"/>
+<div class="absolute bottom-4 left-4 right-4 flex gap-stack-sm">
+<button class="flex-1 bg-surface-container py-3 rounded-lg flex items-center justify-center gap-2 border border-outline-variant hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-secondary-container" data-icon="directions">directions</span>
+<span class="font-title-md text-title-md text-on-surface">Get Directions</span>
+</button>
+</div>
+</div>
+<!-- Donor Information Card -->
+<section class="glass-panel rounded-xl p-6 flex flex-col gap-stack-md relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<span class="bg-primary/15 text-primary px-3 py-1 rounded-full font-label-caps text-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="bolt">bolt</span>
+                    Ready
+                </span>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary-container text-3xl" data-icon="storefront">storefront</span>
+</div>
+<div>
+<h2 class="font-title-md text-title-md text-on-surface mb-1">Whole Foods Market</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+                        123 Market St • <span class="text-secondary-container font-semibold">0.5 mi away</span>
+</p>
+</div>
+</div>
+<div class="h-px w-full bg-outline-variant my-2"></div>
+<div class="flex items-center justify-between">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Contact</p>
+<p class="font-body-lg text-body-lg text-on-surface">Sarah Jenkins</p>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center hover:bg-surface-bright active:scale-95 transition-all text-primary">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center hover:bg-surface-bright active:scale-95 transition-all text-primary">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Pickup Instructions -->
+<section class="bg-surface-container rounded-xl p-6 border border-outline-variant">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-tertiary-container" data-icon="info">info</span>
+<h3 class="font-title-md text-title-md text-on-surface">Pickup Instructions</h3>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                Park in the designated delivery zone. Ask for the manager, Sarah Jenkins, at the receiving bay.
+            </p>
+</section>
+<!-- Items to Pickup -->
+<section class="flex flex-col gap-stack-md">
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="inventory_2">inventory_2</span>
+                Manifest
+            </h3>
+<div class="flex flex-col gap-2">
+<div class="bg-surface-container-low p-4 rounded-lg flex items-center justify-between border border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="eco">eco</span>
+</div>
+<div>
+<p class="font-body-lg text-body-lg text-on-surface">Fresh Produce</p>
+<p class="font-body-md text-body-md text-on-surface-variant">150 lbs</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg flex items-center justify-between border border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-container" data-icon="bakery_dining">bakery_dining</span>
+</div>
+<div>
+<p class="font-body-lg text-body-lg text-on-surface">Assorted Bakery</p>
+<p class="font-body-md text-body-md text-on-surface-variant">50 lbs</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="flex justify-center mt-4">
+<button class="text-error flex items-center gap-2 font-body-md text-body-md hover:underline p-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="report_problem">report_problem</span>
+                Report Issue
+            </button>
+</div>
+</main>
+<!-- Bottom Action Area -->
+<div class="fixed bottom-0 left-0 right-0 p-container-padding-mobile bg-surface-container-high/90 backdrop-blur-lg border-t border-outline-variant z-40 pb-safe">
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-title-md text-title-md flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" data-icon="qr_code_scanner">qr_code_scanner</span>
+            Scan QR to Confirm Pickup
+        </button>
+</div>
+</body></html>
