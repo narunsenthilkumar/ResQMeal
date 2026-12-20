@@ -7,7 +7,7 @@ import { useLocation } from '../../hooks/useLocation';
 import { MapMarkerItem } from '../../types/location';
 
 const GOOGLE_MAPS_API_KEY =
-  process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY || 'AIzaSyDb3ppNayHKYJWZFMZ7OD6Qh3dT_i-bNT4';
+  process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY || 'YOUR_API_KEY';
 
 export interface AdminOperationsMapProps {
   height?: number;
