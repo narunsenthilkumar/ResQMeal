@@ -19,8 +19,8 @@
       [
         "react-native-maps",
         {
-          "androidGoogleMapsApiKey": "AIzaSyDb3ppNayHKYJWZFMZ7OD6Qh3dT_i-bNT4",
-          "iosGoogleMapsApiKey": "AIzaSyDb3ppNayHKYJWZFMZ7OD6Qh3dT_i-bNT4"
+          "androidGoogleMapsApiKey": "YOUR_API_KEY",
+          "iosGoogleMapsApiKey": "YOUR_API_KEY"
         }
       ]
     ],
@@ -32,7 +32,7 @@
     "ios": {
       "supportsTablet": true,
       "config": {
-        "googleMapsApiKey": "AIzaSyDb3ppNayHKYJWZFMZ7OD6Qh3dT_i-bNT4"
+        "googleMapsApiKey": "YOUR_API_KEY"
       },
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "ResQMeal requires your location to display nearby food donations and optimize rescue routes."
@@ -41,7 +41,7 @@
     "android": {
       "config": {
         "googleMaps": {
-          "apiKey": "AIzaSyDb3ppNayHKYJWZFMZ7OD6Qh3dT_i-bNT4"
+          "apiKey": "YOUR_API_KEY"
         }
       },
       "permissions": [
